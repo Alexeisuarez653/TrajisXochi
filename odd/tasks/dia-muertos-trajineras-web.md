@@ -30,12 +30,12 @@ Branch: `feature/dia-muertos-trajineras-web` · Estrategia de entrega: `single-p
 
 ## Tasks
 
-- [ ] **T1** — Datos ilustrativos y capa de almacenamiento (`core/data.js`, `core/storage.js`). Ruta: inline.
-- [ ] **T2** — Servicios de negocio con pruebas primero: precios, disponibilidad/conflictos, validación, folios, cancelación (`core/*.js`, `tests/*.test.mjs`). Ruta: inline.
-- [ ] **T3** — Sistema de diseño: tokens, CSS, ilustraciones SVG, `ui.js` (header/footer/nav/toasts). Ruta: inline.
-- [ ] **T4** — Inicio (`index.html`). Ruta: inline.
-- [ ] **T5** — Rutas y detalle dinámico (`rutas.html`). Ruta: inline.
-- [ ] **T6** — Catálogo de trajineras (`trajineras.html`). Ruta: inline.
+- [x] **T1** — Datos ilustrativos y capa de almacenamiento (`core/data.js`, `core/storage.js`). Ruta: inline.
+- [x] **T2** — Servicios de negocio con pruebas primero: precios, disponibilidad/conflictos, validación, folios, cancelación (`core/*.js`, `tests/*.test.mjs`). Ruta: inline.
+- [x] **T3** — Sistema de diseño: tokens, CSS, ilustraciones SVG, `ui.js` (header/footer/nav/toasts). Ruta: inline.
+- [x] **T4** — Inicio (`index.html`). Ruta: inline.
+- [x] **T5** — Rutas y detalle dinámico (`rutas.html`). Ruta: inline.
+- [x] **T6** — Catálogo de trajineras (`trajineras.html`). Ruta: inline.
 - [ ] **T7** — Flujo de reservación multipaso (`reservar.html`, `pages/reservar.js`). Ruta: delegated.
 - [ ] **T8** — Confirmación con folio (`confirmacion.html`, `pages/confirmacion.js`). Ruta: delegated.
 - [ ] **T9** — Mis reservaciones, cancelación y modificación (`mis-reservas.html`, `pages/mis-reservas.js`). Ruta: delegated.
@@ -44,6 +44,9 @@ Branch: `feature/dia-muertos-trajineras-web` · Estrategia de entrega: `single-p
 - [ ] **T12** — Verificación, README y cierre. Ruta: inline.
 
 ## Log
+
+- **L6** — T1–T6 implementados y verificados con `node --test tests/` (19/19) y Playwright (sin errores de consola, sin desbordes en 1440 px y 390 px). Commit `f24d50f`.
+- **L7** — Contrato técnico compartido creado en `docs/CONTRACT.md` para el trabajo en paralelo de las vistas restantes.
 
 - **L1** — "quiero que te guies con el anterior proyecto de trajineras de app de kotlin multiplatform, pero ahora sera en la web con estos requerimientos del archivo /Users/christianalexeimaravillasuarez/Downloads/Practica_Trajineras_Web.pdf"
 - **L2** — PDF extraído (4 páginas): flujo general, dos rutas, RF-01..RF-15, 7 reglas de negocio, no funcionales, evaluación centrada en diseño/creatividad, información de rutas, formulario de reservación y funcionamiento; sin base de datos.
