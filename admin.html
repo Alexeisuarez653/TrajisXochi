@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administración de contenido · Día de Muertos en trajineras</title>
+    <meta name="description" content="Panel demostrativo para editar nombres, descripciones, duración, imágenes, tarifas y horarios del contenido ilustrativo guardado en este navegador.">
+    <meta name="theme-color" content="#0d0710">
+    <link rel="icon" href="assets/img/logo-calavera.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div id="site-header"></div>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Administración</p>
+          <h1>Administración de contenido</h1>
+          <p class="lead">
+            Este panel edita únicamente el contenido ilustrativo guardado en este navegador. No es
+            un CMS real: los cambios no se publican, no se comparten y no modifican el sitio para
+            otras personas.
+          </p>
+          <p><span class="demo-note">Datos ilustrativos para demostración; confirmar con el operador.</span></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="admin-gate" id="admin-gate">
+            <div class="card">
+              <div class="card__body">
+                <p class="eyebrow">Acceso local</p>
+                <h2 class="card__title">Entrar al panel</h2>
+                <div class="notice notice--warn" role="note">
+                  <span>Control de acceso demostrativo; no es autenticación real ni protege datos sensibles.</span>
+                </div>
+                <form class="form-grid" id="admin-login-form" novalidate>
+                  <div class="field">
+                    <label for="admin-pin">PIN de demostración</label>
+                    <input class="input" id="admin-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" aria-describedby="admin-pin-hint admin-pin-error" required>
+                    <p class="hint" id="admin-pin-hint">Para esta demostración, el PIN es 2468. No uses una contraseña real.</p>
+                    <p class="error" id="admin-pin-error"></p>
+                  </div>
+                  <button class="btn btn--primary btn--block" type="submit">Entrar al panel</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="admin-panel" hidden>
+            <div class="stack">
+              <div class="row row--between">
+                <div>
+                  <p class="eyebrow">Modo administración</p>
+                  <h2 id="admin-panel-title" tabindex="-1">Contenido editable</h2>
+                </div>
+                <button class="btn btn--ghost btn--sm" type="button" id="admin-exit">Salir del panel</button>
+              </div>
+
+              <div class="notice notice--warn" role="note">
+                <span>
+                  Los cambios se guardan solo en el almacenamiento local de este navegador. No hay
+                  base de datos ni publicación para otras personas.
+                </span>
+              </div>
+
+              <form id="admin-form" novalidate>
+                <section class="card admin-section" aria-labelledby="admin-rutas-title">
+                  <div class="admin-section__head">
+                    <div>
+                      <p class="eyebrow">Rutas</p>
+                      <h2 id="admin-rutas-title">Nombres, descripciones y duración</h2>
+                    </div>
+                    <a class="text-link" href="rutas.html">Ver rutas</a>
+                  </div>
+                  <div id="admin-rutas"></div>
+                </section>
+
+                <section class="card admin-section" aria-labelledby="admin-trajineras-title">
+                  <div class="admin-section__head">
+                    <div>
+                      <p class="eyebrow">Trajineras</p>
+                      <h2 id="admin-trajineras-title">Imágenes y tarifas</h2>
+                      <p class="small muted">Las tarifas se expresan en pesos mexicanos (MXN) por recorrido.</p>
+                    </div>
+                    <a class="text-link" href="trajineras.html">Ver trajineras</a>
+                  </div>
+                  <div id="admin-trajineras"></div>
+                </section>
+
+                <section class="card admin-section" aria-labelledby="admin-hours-title">
+                  <div class="admin-section__head">
+                    <div>
+                      <p class="eyebrow">Disponibilidad</p>
+                      <h2 id="admin-hours-title">Horarios habilitados</h2>
+                      <p class="small muted">Selecciona al menos uno. Los horarios son ilustrativos y deben confirmarse con el operador.</p>
+                    </div>
+                  </div>
+                  <fieldset class="field" id="admin-hours-fieldset" aria-describedby="admin-hours-error">
+                    <legend>Horarios del recorrido</legend>
+                    <div class="hours-editor" id="admin-hours"></div>
+                    <p class="error" id="admin-hours-error"></p>
+                  </fieldset>
+                </section>
+
+                <section class="card admin-section" aria-labelledby="admin-preview-title">
+                  <div class="admin-section__head">
+                    <div>
+                      <p class="eyebrow">Vista previa</p>
+                      <h2 id="admin-preview-title">Resumen del contenido</h2>
+                      <p class="small muted">Los precios muestran la tarifa más baja de cada ruta. Son ilustrativos y deben confirmarse con el operador.</p>
+                    </div>
+                  </div>
+                  <div id="admin-preview"></div>
+                  <p class="small muted" id="admin-preview-hours"></p>
+                </section>
+
+                <section class="card admin-section" aria-labelledby="admin-save-title">
+                  <div class="admin-section__head">
+                    <div>
+                      <p class="eyebrow">Guardar</p>
+                      <h2 id="admin-save-title">Cambios en este navegador</h2>
+                      <p class="small muted">
+                        Los cambios se aplican al recargar las páginas públicas y solo en este
+                        navegador. No modifican el sitio para otras personas.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn btn--primary" type="submit">Guardar cambios</button>
+                    <button class="btn btn--ghost" type="button" id="admin-restore">Restaurar datos ilustrativos</button>
+                  </div>
+                  <p class="small" id="admin-status" role="status" aria-live="polite"></p>
+                  <p class="small muted">Los precios son ilustrativos y deben confirmarse con el operador.</p>
+                  <div class="btn-row">
+                    <a class="btn btn--ghost btn--sm" href="rutas.html">Rutas públicas</a>
+                    <a class="btn btn--ghost btn--sm" href="trajineras.html">Trajineras públicas</a>
+                    <a class="btn btn--ghost btn--sm" href="index.html">Ir al inicio</a>
+                  </div>
+                </section>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module" src="assets/js/ui.js"></script>
+    <script type="module" src="assets/js/pages/admin.js"></script>
+  </body>
+</html>
