@@ -46,7 +46,7 @@
                   <div class="field">
                     <label for="profile-telefono">Teléfono</label>
                     <input class="input" id="profile-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="profile-telefono-hint profile-telefono-error">
-                    <p class="hint" id="profile-telefono-hint">Incluye lada. Solo se usa para tu reservación.</p>
+                    
                     <p class="error" id="profile-telefono-error"></p>
                   </div>
 
@@ -63,7 +63,7 @@
                       <input id="profile-notificaciones" name="notificaciones" type="checkbox" aria-describedby="profile-notificaciones-hint">
                       <span>Recibir recordatorios</span>
                     </label>
-                    <p class="hint" id="profile-notificaciones-hint">Los recordatorios quedan registrados en este navegador.</p>
+                    
                   </fieldset>
 
                   <div class="field">
@@ -72,7 +72,6 @@
                       <option value="es" selected>Español</option>
                       <option value="en" disabled>English (no disponible)</option>
                     </select>
-                    <p class="hint" id="profile-idioma-hint">Por ahora la interfaz está disponible en español.</p>
                   </div>
                 </div>
 
@@ -80,10 +79,7 @@
                   <button class="btn btn--primary" type="submit">Guardar perfil</button>
                   <a class="btn btn--ghost" href="mis-reservas.html">Ver mis reservas</a>
                 </div>
-                <p class="small" id="profile-status" role="status" aria-live="polite"></p>
-                <p class="legal-note">
-                  No guardes contraseñas, datos de pago ni información sensible.
-                </p>
+                <p class="small" id="profile-status" role="status" aria-live="polite"></p>               
               </div>
             </form>
 
@@ -97,7 +93,7 @@
                     <dt>Último folio</dt>
                     <dd id="profile-last-folio">Sin reservaciones</dd>
                   </dl>
-                  <p><span class="badge badge--info">Solo este navegador</span></p>
+                  
                   <div class="btn-row">
                     <a class="btn btn--secondary btn--sm" href="mis-reservas.html">Consultar mis reservas</a>
                     <a class="btn btn--ghost btn--sm" href="privacidad.html">Aviso de privacidad</a>
@@ -115,8 +111,7 @@
                 <li>El perfil y sus preferencias.</li>
               </ul>
               <p class="small">
-                La acción no se puede deshacer. El contenido editado desde el panel de
-                administración no se elimina con esta acción.
+                La acción no se puede deshacer.
               </p>
               <div class="btn-row">
                 <button class="btn btn--danger" type="button" id="profile-delete">Eliminar mis datos</button>
