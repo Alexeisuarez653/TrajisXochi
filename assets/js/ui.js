@@ -48,7 +48,7 @@ function headerMarkup() {
     <header class="site-header" id="siteHeader">
       <div class="container site-header__inner">
         <a class="brand" href="index.html" aria-label="Día de Muertos en trajineras, ir al inicio">
-          <img src="assets/img/logo-calavera.svg" alt="" width="42" height="42">
+          <img src="Images/LogoSkull.png" alt="" width="42" height="42">
           <span class="brand__text">
             <span class="brand__title">Trajineras</span>
             <span class="brand__sub">Día de Muertos</span>
@@ -90,7 +90,7 @@ function footerMarkup() {
       <div class="container footer-grid">
         <div class="footer-col footer-brand">
           <a class="brand" href="index.html">
-            <img src="assets/img/logo-calavera.svg" alt="" width="42" height="42">
+            <img src="Images/LogoSkull.png" alt="" width="42" height="42">
             <span class="brand__text">
               <span class="brand__title">Trajineras</span>
               <span class="brand__sub">Día de Muertos</span>
