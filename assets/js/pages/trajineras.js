@@ -167,7 +167,7 @@ function render() {
 
   const paxError = validatePassengers(pax, 30);
   setFieldError(paxInput, paxError);
-  if (paxError || !hora || !fecha) {
+  if (paxError || !fecha) {
     countEl.textContent = 'Completa fecha, horario y pasajeros.';
     contextEl.textContent = '';
     grid.innerHTML = '';
@@ -184,6 +184,14 @@ function render() {
         <span>Esa fecha no está habilitada. Elige otra fecha de servicio para ver trajineras disponibles.</span>
       </div>`;
     renderAlternatives();
+    return;
+  }
+
+  if (!hora) {
+    countEl.textContent = 'Completa fecha, horario y pasajeros.';
+    contextEl.textContent = '';
+    grid.innerHTML = '';
+    noticeHost.innerHTML = '';
     return;
   }
 

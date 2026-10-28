@@ -87,6 +87,7 @@ export function getAlternativeSlots(
 ) {
   const results = [];
   const push = (f, h) => {
+    if (!isServiceDate(f, { today, config })) return;
     if (f === fecha && h === hora) return;
     if (results.some((r) => r.fecha === f && r.hora === h)) return;
     const disponibles = availableTrajineras(config, reservations, { fecha: f, hora: h, pasajeros });

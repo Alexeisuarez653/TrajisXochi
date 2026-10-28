@@ -124,6 +124,18 @@ test('alternatives are offered when the requested slot has no availability', () 
   assert.ok(alts.every((a) => !(a.fecha === '2026-11-04' && a.hora === '18:30')));
 });
 
+test('alternatives never offer slots on a non-service date', () => {
+  const alts = getAlternativeSlots(CONFIG, [], {
+    fecha: '2026-11-03',
+    hora: '18:30',
+    pasajeros: 4,
+    today: T0,
+  });
+  assert.ok(alts.length > 0);
+  assert.ok(alts.every((a) => isServiceDate(a.fecha, { today: T0, config: CONFIG })));
+  assert.ok(!alts.some((a) => a.fecha === '2026-11-03'));
+});
+
 test('contact validation rejects empty fields and bad formats', () => {
   assert.deepEqual(validateContact({ nombre: 'Ana María López', telefono: '5512345678', correo: 'ana@example.com' }), {});
   assert.ok(validateContact({ nombre: '', telefono: '', correo: '' }).nombre);
