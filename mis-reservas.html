@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mis reservaciones · Día de Muertos en trajineras</title>
+    <meta name="description" content="Consulta, modifica o cancela las reservaciones de demostración guardadas solo en este navegador.">
+    <meta name="theme-color" content="#0d0710">
+    <link rel="icon" href="assets/img/logo-calavera.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div id="site-header"></div>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Reservaciones</p>
+          <h1>Mis reservaciones</h1>
+          <p class="lead">
+            Aquí puedes consultar, modificar o cancelar las reservaciones guardadas únicamente en
+            este navegador. Son demostraciones académicas: no hay cobros, lugares reales ni envío
+            de correos.
+          </p>
+          <p><span class="demo-note">Datos ilustrativos para demostración; confirmar con el operador.</span></p>
+          <p class="small muted">Sin base de datos; las reservas no se sincronizan entre dispositivos.</p>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="summary-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Resumen</p>
+              <h2 id="summary-title">Tus reservaciones en este navegador</h2>
+            </div>
+          </div>
+          <div class="grid grid--3" id="summary-counters" aria-live="polite">
+            <div class="card card--flat">
+              <p class="tiny muted">Reservaciones registradas</p>
+              <p class="price" id="count-total">0</p>
+              <p class="small muted">Incluye las canceladas.</p>
+            </div>
+            <div class="card card--flat">
+              <p class="tiny muted">Confirmadas</p>
+              <p class="price" id="count-confirmed">0</p>
+              <p class="small muted">El pago permanece pendiente de verificación; nunca se marca como pagado.</p>
+            </div>
+            <div class="card card--flat">
+              <p class="tiny muted">Canceladas</p>
+              <p class="price" id="count-cancelled">0</p>
+              <p class="small muted">El reembolso mostrado es simulado.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="reservations-title">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Consulta y ajustes</p>
+              <h2 id="reservations-title">Reservaciones guardadas</h2>
+              <p class="muted">Ordenadas de la más reciente a la más antigua.</p>
+            </div>
+            <a class="btn btn--primary btn--sm" href="reservar.html">Nueva reservación</a>
+          </div>
+
+          <div class="result-bar">
+            <div class="btn-row" id="reservation-filters" role="group" aria-label="Filtrar reservaciones por estado">
+              <button class="btn btn--secondary btn--sm" type="button" data-filter="todas" aria-pressed="true">Todas</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-filter="confirmadas" aria-pressed="false">Confirmadas</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-filter="canceladas" aria-pressed="false">Canceladas</button>
+            </div>
+            <p class="result-count" id="filter-count" aria-live="polite">Cargando reservaciones…</p>
+          </div>
+
+          <div id="reservations-list"></div>
+          <div class="stack" id="policy-notice"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="notifications-title">
+        <div class="container">
+          <div class="card">
+            <p class="eyebrow">Correo y recordatorios</p>
+            <h2 class="card__title" id="notifications-title">Notificaciones simuladas</h2>
+            <p class="small muted">
+              Ningún correo o mensaje se envió realmente. Este registro es local, es de demostración
+              y solo existe en este navegador.
+            </p>
+            <div class="stack" id="notifications-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module" src="assets/js/ui.js"></script>
+    <script type="module" src="assets/js/pages/mis-reservas.js"></script>
+  </body>
+</html>
