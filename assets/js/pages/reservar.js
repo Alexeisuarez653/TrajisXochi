@@ -39,7 +39,6 @@ import {
 const config = loadConfig();
 const MAX_PASSENGERS = 30;
 const MAX_LOOKAHEAD_DAYS = 90;
-const DEMO_NOTE = config.meta.nota;
 
 const STEP_TITLES = ['Ruta y fecha', 'Trajinera', 'Contacto', 'Confirmación'];
 
@@ -307,13 +306,12 @@ function routeCard(ruta) {
   return `
     <label class="option">
       <input type="radio" name="ruta" value="${escapeHTML(ruta.id)}"${selected}>
+      <img class="option__thumb option__thumb--route" src="${escapeHTML(ruta.imagen)}" alt="Fotografía de la ruta ${escapeHTML(ruta.nombre)}">
       <span class="option__body">
-        <img src="${escapeHTML(ruta.imagen)}" alt="Ilustración de la ruta ${escapeHTML(ruta.nombre)}">
         <span class="option__title">${escapeHTML(ruta.nombre)}</span>
         <span class="option__meta">${escapeHTML(ruta.concepto)}</span>
-        <span class="option__meta">Duración: ${escapeHTML(String(ruta.duracionMin))} minutos · desde ${escapeHTML(formatMXN(desde))} por recorrido</span>
-        <span class="price">${escapeHTML(formatMXN(desde))} <small>desde · por recorrido</small></span>
-        <span class="tiny muted">Precio ilustrativo; el total se calcula con la trajinera elegida.</span>
+        <span class="option__meta">${escapeHTML(String(ruta.duracionMin))} minutos de recorrido</span>
+        <span class="price">${escapeHTML(formatMXN(desde))} <small>por trajinera</small></span>
       </span>
     </label>`;
 }
@@ -345,7 +343,9 @@ function renderSlots() {
     return;
   }
 
-  if (state.hora && !slots.some((slot) => slot.hora === state.hora)) state.hora = '';
+  if (!state.hora || !slots.some((slot) => slot.hora === state.hora)) {
+    state.hora = slots[0].hora;
+  }
   slotNotices.innerHTML = '';
   slotGrid.innerHTML = slots
     .map((slot) => {
@@ -367,7 +367,7 @@ function trajineraCard(trajinera) {
   return `
     <label class="option">
       <input type="radio" name="trajinera" value="${escapeHTML(trajinera.id)}"${selected}>
-      <img class="option__thumb" src="${escapeHTML(trajinera.imagen)}" alt="Ilustración de la trajinera ${escapeHTML(trajinera.nombre)}">
+      <img class="option__thumb" src="${escapeHTML(trajinera.imagen)}" alt="Fotografía de una trajinera en los canales de Xochimilco">
       <span class="option__body">
         <span class="option__title">${escapeHTML(trajinera.nombre)}</span>
         <span class="option__meta">Capacidad máxima: ${escapeHTML(String(trajinera.capacidadMaxima))} personas</span>
@@ -447,6 +447,10 @@ function renderTrajineras() {
     clearSelectedTrajinera();
   }
 
+  if (!state.trajineraId && disponibles.length) {
+    state.trajineraId = disponibles[0].id;
+  }
+
   pruneServices();
 
   if (!disponibles.length) {
@@ -485,7 +489,6 @@ function renderExtras() {
       <h3>Servicios adicionales</h3>
       <p class="small muted">Opcionales. El costo se suma al total y se muestra en la cotización.</p>
       <div class="option-grid">${options}</div>
-      <p class="tiny muted">${escapeHTML(DEMO_NOTE)}</p>
     </div>`;
 }
 
@@ -506,7 +509,7 @@ function renderStepTwoQuote() {
     stepTwoQuote.innerHTML = '<p class="muted">Selecciona una trajinera para ver la cotización.</p>';
     return;
   }
-  stepTwoQuote.innerHTML = `${quoteSummary(quote)}<p class="tiny muted">${escapeHTML(DEMO_NOTE)}</p>`;
+  stepTwoQuote.innerHTML = quoteSummary(quote);
 }
 
 function renderStepTwo() {
@@ -522,9 +525,9 @@ function renderAside() {
 
   let thumb;
   if (trajinera) {
-    thumb = `<img src="${escapeHTML(trajinera.imagen)}" alt="Ilustración de la trajinera ${escapeHTML(trajinera.nombre)}">`;
+    thumb = `<img src="${escapeHTML(trajinera.imagen)}" alt="Fotografía de una trajinera en los canales de Xochimilco">`;
   } else if (ruta) {
-    thumb = `<img src="${escapeHTML(ruta.imagen)}" alt="Ilustración de la ruta ${escapeHTML(ruta.nombre)}">`;
+    thumb = `<img src="${escapeHTML(ruta.imagen)}" alt="Fotografía de la ruta ${escapeHTML(ruta.nombre)}">`;
   } else {
     thumb = '<div class="summary-thumb-empty">Aún no eliges ruta ni trajinera</div>';
   }
@@ -547,7 +550,7 @@ function renderAside() {
     lines.push(summaryLine('Saldo', formatMXN(quote.saldo)));
     lines.push(totalLine('Total', formatMXN(quote.total)));
   } else if (ruta) {
-    lines.push(summaryLine('Desde', formatMXN(precioDesde(config, ruta.id))));
+    lines.push(summaryLine('Desde (por trajinera)', formatMXN(precioDesde(config, ruta.id))));
   }
 
   const emptyHint = !ruta && !trajinera
@@ -555,12 +558,10 @@ function renderAside() {
     : '';
 
   asideHost.innerHTML = `
-    <p class="eyebrow">Tu selección</p>
-    <h2 class="card__title">Resumen</h2>
+    <h2 class="card__title">Tu selección</h2>
     ${thumb}
     <div class="summary">${lines.join('')}</div>
-    ${emptyHint}
-    <p class="tiny muted">${escapeHTML(DEMO_NOTE)}</p>`;
+    ${emptyHint}`;
 }
 
 function renderReview() {
@@ -600,8 +601,7 @@ function renderReview() {
       ${services}
       <h4>Desglose del costo</h4>
       <div class="summary">${quoteSummary(quote)}</div>
-      <p class="price">${escapeHTML(formatMXN(quote.total))} <small>total ilustrativo por recorrido</small></p>
-      <p class="tiny muted">${escapeHTML(DEMO_NOTE)}</p>
+      <p class="price">${escapeHTML(formatMXN(quote.total))} <small>total por recorrido</small></p>
     </div>
 
     <div class="card card--flat">
@@ -869,7 +869,6 @@ function confirmReservation() {
       reembolsoPct: null,
       fechaCreacion: new Date().toISOString(),
       condicionesAceptadas: true,
-      notaDemostracion: 'Reservación de demostración sin base de datos; no garantiza un lugar real.',
     };
 
     addReservation(reservation);
@@ -896,9 +895,9 @@ function setupPolicies() {
       <a class="text-link" href="privacidad.html">Aviso de privacidad</a>
     </div>`;
   conditionsList.innerHTML = `
-    <li>El folio es de demostración y no garantiza un lugar real.</li>
-    <li>Los datos se guardan únicamente en este navegador.</li>
-    <li>No se procesan pagos reales; el anticipo es informativo.</li>`;
+    <li>Recibirás un folio al confirmar la reservación.</li>
+    <li>El anticipo se cubre en el embarcadero; el sitio no solicita datos bancarios.</li>
+    <li>Puedes modificar o cancelar según la política mostrada arriba.</li>`;
 }
 
 function bindEvents() {
@@ -1060,6 +1059,7 @@ function init() {
   applyQueryPrefill();
   applyProfileDefaults();
 
+  if (!getRuta(state.rutaId, config)) state.rutaId = config.rutas[0]?.id || '';
   if (!state.fecha) state.fecha = nextServiceDate();
   if (state.fecha && !isServiceDate(state.fecha, { today: today(), config })) state.hora = '';
 

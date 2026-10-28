@@ -101,7 +101,7 @@ if (form) {
 if (deleteButton) {
   deleteButton.addEventListener('click', () => {
     const confirmed = window.confirm(
-      '¿Eliminar las reservaciones, el perfil, el borrador y las notificaciones simuladas de este navegador? Esta acción no se puede deshacer.',
+      '¿Eliminar las reservaciones, el perfil, el borrador y las notificaciones de este navegador? Esta acción no se puede deshacer.',
     );
     if (!confirmed) return;
 
@@ -109,9 +109,9 @@ if (deleteButton) {
     deleteButton.disabled = true;
     if (deleteStatus) {
       deleteStatus.textContent =
-        'Datos de demostración eliminados de este navegador. Recargando la página…';
+        'Datos eliminados de este navegador. Recargando la página…';
     }
-    showToast('Datos de demostración eliminados.', 'ok');
+    showToast('Datos eliminados.', 'ok');
     window.setTimeout(() => window.location.reload(), 900);
   });
 }

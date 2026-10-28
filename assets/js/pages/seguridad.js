@@ -24,22 +24,22 @@ function listMarkup(items, selector, fallback) {
 }
 
 function renderSeguridad() {
-  listMarkup(seguridad, 'seguridad-list', 'Las recomendaciones de seguridad están por confirmar con el operador.');
+  listMarkup(seguridad, 'seguridad-list', 'Usa chaleco salvavidas y sigue las indicaciones del personal.');
 
   const reglas = uniqueList(trajineras.flatMap((trajinera) => (Array.isArray(trajinera.reglasUso) ? trajinera.reglasUso : [])));
-  listMarkup(reglas, 'seguridad-reglas', 'Las reglas de uso están por confirmar con el operador.');
+  listMarkup(reglas, 'seguridad-reglas', 'Respeta la capacidad de la embarcación y las indicaciones del capitán.');
 }
 
 function renderPoliticas() {
   listMarkup(
     toList(politicas.cancelacion),
     'politica-cancelacion',
-    'La política de cancelación está por confirmar con el operador.',
+    'Consulta la política de cancelación antes de confirmar.',
   );
   listMarkup(
     toList(politicas.modificacion),
     'politica-modificacion',
-    'La política de modificación está por confirmar con el operador.',
+    'Los cambios están sujetos a disponibilidad.',
   );
 
   const pagoHost = document.getElementById('politica-pago');
@@ -47,8 +47,8 @@ function renderPoliticas() {
     const pago = typeof politicas.pago === 'string' ? politicas.pago.trim() : '';
     pagoHost.innerHTML = pago
       ? `<p class="muted">${escapeHTML(pago)}</p>
-         <p class="small muted">El estado visible es “Pendiente de verificación”; nunca se marca un pago como verificado.</p>`
-      : `<p class="small muted">Las condiciones de pago están por confirmar con el operador.</p>`;
+         <p class="small muted">El anticipo aparece como pendiente hasta que el personal lo verifica en el embarcadero.</p>`
+      : `<p class="small muted">El pago se realiza en el embarcadero.</p>`;
   }
 }
 
@@ -57,7 +57,7 @@ function renderFaq() {
   if (!host) return;
 
   if (!faq.length) {
-    host.innerHTML = `<div class="notice notice--info"><span>Las preguntas frecuentes están por confirmar con el operador.</span></div>`;
+    host.innerHTML = `<div class="notice notice--info"><span>Las preguntas frecuentes estarán disponibles próximamente.</span></div>`;
     return;
   }
 

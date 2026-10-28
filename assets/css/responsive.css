@@ -58,6 +58,58 @@
     display: none;
   }
 
+  .nav a.nav__reserve {
+    display: block;
+    margin-top: 0.6rem;
+    background: var(--gradient-marigold);
+    color: var(--ink);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .nav a.nav__reserve:hover,
+  .nav a.nav__reserve[aria-current="page"] {
+    background: var(--marigold-soft);
+    color: var(--ink);
+  }
+
+  .mobile-booking-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    padding: 0.55rem var(--gutter) calc(0.55rem + env(safe-area-inset-bottom));
+    background: var(--gradient-marigold);
+    color: var(--ink);
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .mobile-booking-bar__label {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .mobile-booking-bar__meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+  }
+
+  body.has-mobile-booking-bar {
+    padding-bottom: calc(4.4rem + env(safe-area-inset-bottom));
+  }
+
+  body.nav-open .mobile-booking-bar {
+    display: none;
+  }
+
   .route-hero,
   .split,
   .wizard-layout,
@@ -151,6 +203,21 @@
     flex: 1 1 100%;
   }
 
+  .wizard-actions .btn--ghost {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .wizard-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0.6rem calc(0.5rem + env(safe-area-inset-bottom));
+  }
+
+  .wizard-actions .btn {
+    flex: 1 1 auto;
+  }
+
   .btn--sm {
     width: auto;
   }
@@ -160,7 +227,35 @@
   }
 
   .stepper {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .stepper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stepper__item {
+    flex: 0 0 auto;
+    gap: 0;
+    padding: 0.3rem 0.45rem;
+    white-space: nowrap;
+    font-size: 0;
+  }
+
+  .stepper__item.is-active {
+    gap: 0.35rem;
+    font-size: 0.72rem;
+  }
+
+  .stepper__item::before {
+    width: 22px;
+    height: 22px;
+    font-size: 0.66rem;
   }
 
   .reservation-item__actions .btn {

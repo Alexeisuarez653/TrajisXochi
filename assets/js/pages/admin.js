@@ -2,18 +2,21 @@ import { clearConfig, loadConfig, saveConfig } from '../core/data.js';
 import { formatMXN } from '../core/pricing.js';
 import { escapeHTML, setFieldError, showToast } from '../ui.js';
 
-const DEMO_PIN = '2468';
+const ACCESS_PIN = '2468';
 const HOURS = ['16:30', '18:00', '19:30', '21:00', '22:00'];
 
 const ROUTE_IMAGES = [
-  { value: 'assets/img/ruta-animas.svg', label: 'Nocturna · ruta-animas.svg' },
-  { value: 'assets/img/ruta-fiesta.svg', label: 'Festiva · ruta-fiesta.svg' },
+  { value: 'assets/img/photos/ruta-sendero-animas.webp', label: 'Sendero de las Ánimas' },
+  { value: 'assets/img/photos/ruta-fiesta-cempasuchil.webp', label: 'Fiesta de Cempasúchil' },
 ];
 
-const TRAJINERA_IMAGES = Array.from({ length: 5 }, (_, index) => {
-  const value = `assets/img/trajinera-${index + 1}.svg`;
-  return { value, label: `Trajinera ${index + 1} · trajinera-${index + 1}.svg` };
-});
+const TRAJINERA_IMAGES = [
+  { value: 'assets/img/photos/trajinera-hannah.webp', label: 'La Catrina Alegre' },
+  { value: 'assets/img/photos/ruta-fiesta-cempasuchil.webp', label: 'El Laurel del Brujo' },
+  { value: 'assets/img/photos/trajinera-la-mas-perra.webp', label: 'Cempasúchil de Fuego' },
+  { value: 'assets/img/photos/trajineras-canal.webp', label: 'Remo del Susurro' },
+  { value: 'assets/img/photos/ruta-sendero-animas.webp', label: 'Ofrenda Flotante' },
+];
 
 const config = loadConfig();
 
@@ -61,7 +64,7 @@ function routeFields(ruta) {
             <p class="error" id="${base}-duracionMin-error"></p>
           </div>
           <div class="field">
-            <label for="${base}-imagen">Imagen ilustrativa</label>
+            <label for="${base}-imagen">Imagen</label>
             <select class="select" id="${base}-imagen" name="${base}-imagen">
               ${optionsMarkup(ROUTE_IMAGES, ruta.imagen)}
             </select>
@@ -91,7 +94,7 @@ function trajineraFields(trajinera) {
       <h3>${escapeHTML(trajinera.nombre)} <span class="badge">${escapeHTML(String(trajinera.capacidadMaxima))} personas</span></h3>
       <div class="form-grid">
         <div class="field">
-          <label for="${base}-imagen">Imagen ilustrativa</label>
+          <label for="${base}-imagen">Imagen</label>
           <select class="select" id="${base}-imagen" name="${base}-imagen">
             ${optionsMarkup(TRAJINERA_IMAGES, trajinera.imagen)}
           </select>
@@ -279,13 +282,13 @@ if (loginForm) {
   loginForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const pin = pinInput ? pinInput.value.trim() : '';
-    if (pin === DEMO_PIN) {
+    if (pin === ACCESS_PIN) {
       setFieldError(pinInput, '');
       setAdminSession(true);
       showPanel();
-      showToast('Acceso de demostración concedido.', 'ok');
+      showToast('Acceso concedido.', 'ok');
     } else {
-      setFieldError(pinInput, 'PIN incorrecto. Revisa el código de demostración.');
+      setFieldError(pinInput, 'PIN incorrecto.');
       if (pinInput) pinInput.select();
     }
   });
@@ -298,11 +301,11 @@ document.getElementById('admin-exit')?.addEventListener('click', () => {
 
 document.getElementById('admin-restore')?.addEventListener('click', () => {
   const confirmed = window.confirm(
-    '¿Restaurar el contenido ilustrativo original? Se eliminarán los cambios guardados en este navegador.',
+    '¿Restaurar el contenido original? Se eliminarán los cambios guardados en este navegador.',
   );
   if (!confirmed) return;
   clearConfig();
-  showToast('Contenido ilustrativo restaurado. Recargando…', 'ok');
+  showToast('Contenido original restaurado. Recargando…', 'ok');
   window.setTimeout(() => window.location.reload(), 700);
 });
 

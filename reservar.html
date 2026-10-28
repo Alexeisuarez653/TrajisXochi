@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reservar · Día de Muertos en trajineras</title>
-    <meta name="description" content="Flujo de reservación de demostración en cuatro pasos: ruta, fecha, horario, trajinera, servicios y datos de contacto.">
+    <meta name="description" content="Reserva tu recorrido de Día de Muertos en cuatro pasos: ruta, fecha, horario, trajinera y datos de contacto.">
     <meta name="theme-color" content="#0d0710">
     <link rel="icon" href="assets/img/logo-calavera.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/tokens.css">
@@ -18,7 +18,7 @@
       .stepper__item { margin-bottom: 0; }
       #wizard .slot:focus-within { outline: 3px solid var(--turquoise); outline-offset: 3px; }
       #trajinera-options .option { align-items: stretch; }
-      #trajinera-options .option img { width: 104px; height: 100%; min-height: 96px; object-fit: cover; border-radius: var(--radius-xs); flex-shrink: 0; }
+      #trajinera-options .option img { width: 104px; height: 104px; align-self: center; object-fit: cover; border-radius: var(--radius-xs); flex-shrink: 0; }
     </style>
   </head>
   <body>
@@ -26,15 +26,9 @@
     <div id="site-header"></div>
 
     <main id="main">
-      <section class="page-hero">
+      <section class="page-hero page-hero--slim">
         <div class="container">
-          <p class="eyebrow">Reservación</p>
-          <h1>Arma tu recorrido en cuatro pasos</h1>
-          <p class="lead">
-            Elige ruta, fecha y horario; revisa la disponibilidad de las trajineras; captura tus
-            datos y confirma el costo antes de generar un folio de demostración.
-          </p>
-          <p><span class="demo-note">Datos ilustrativos para demostración; confirmar con el operador.</span></p>
+          <h1>Reserva tu recorrido</h1>
         </div>
       </section>
 
@@ -54,11 +48,7 @@
 
               <div class="wizard-step is-active" id="step-1" aria-labelledby="step-1-title">
                 <h2 id="step-1-title">Ruta, fecha, horario y pasajeros</h2>
-                <p>
-                  La disponibilidad se calcula con los horarios habilitados y las reservaciones
-                  guardadas en este navegador. Una trajinera no puede ocuparse dos veces en la misma
-                  fecha y horario.
-                </p>
+                <p>Ya hay una ruta y un horario listos: ajústalos si quieres y continúa.</p>
 
                 <div class="form-grid">
                   <fieldset class="field" aria-describedby="ruta-error">
@@ -71,13 +61,13 @@
                     <div class="field">
                       <label for="fecha">Fecha del recorrido</label>
                       <input class="input" type="date" id="fecha" name="fecha" aria-describedby="fecha-hint fecha-error">
-                      <p class="hint" id="fecha-hint">Horarios ilustrativos de miércoles a domingo, dentro de los próximos 90 días.</p>
+                      <p class="hint" id="fecha-hint">Miércoles a domingo, en los próximos 90 días.</p>
                       <p class="error" id="fecha-error" aria-live="polite"></p>
                     </div>
                     <div class="field">
                       <label for="pasajeros">Pasajeros</label>
                       <input class="input" type="number" id="pasajeros" name="pasajeros" min="1" max="30" step="1" inputmode="numeric" value="2" aria-describedby="pasajeros-hint pasajeros-error">
-                      <p class="hint" id="pasajeros-hint">Máximo 30 pasajeros por reservación.</p>
+                      <p class="hint" id="pasajeros-hint">Hasta 30 por reservación.</p>
                       <p class="error" id="pasajeros-error" aria-live="polite"></p>
                     </div>
                   </div>
@@ -92,7 +82,7 @@
 
                 <div class="wizard-actions">
                   <span class="tiny muted">Paso 1 de 4</span>
-                  <button class="btn btn--primary" type="button" id="step-1-next">Continuar</button>
+                  <button class="btn btn--primary" type="button" id="step-1-next">Continuar con la trajinera</button>
                 </div>
               </div>
 
@@ -119,15 +109,15 @@
 
                 <div class="wizard-actions">
                   <button class="btn btn--ghost" type="button" id="step-2-back">Atrás</button>
-                  <button class="btn btn--primary" type="button" id="step-2-next">Continuar</button>
+                  <button class="btn btn--primary" type="button" id="step-2-next">Continuar con mis datos</button>
                 </div>
               </div>
 
               <div class="wizard-step" id="step-3" aria-labelledby="step-3-title">
                 <h2 id="step-3-title">Datos de contacto</h2>
                 <p>
-                  Usamos estos datos únicamente para identificar la reservación de demostración en
-                  este navegador. No se envían a un servidor.
+                  Usamos estos datos para identificar tu reservación y avisarte si cambia el
+                  horario. Se guardan solo en este navegador.
                 </p>
 
                 <div class="form-grid form-grid--2">
@@ -168,26 +158,26 @@
 
                 <div class="wizard-actions">
                   <button class="btn btn--ghost" type="button" id="step-3-back">Atrás</button>
-                  <button class="btn btn--primary" type="button" id="step-3-next">Continuar</button>
+                  <button class="btn btn--primary" type="button" id="step-3-next">Revisar reservación</button>
                 </div>
               </div>
 
               <div class="wizard-step" id="step-4" aria-labelledby="step-4-title">
                 <h2 id="step-4-title">Resumen y confirmación</h2>
-                <p>Revisa el desglose completo antes de generar el folio de demostración.</p>
+                <p>Revisa el desglose completo antes de confirmar.</p>
 
                 <div id="review-summary"></div>
 
                 <div class="notice notice--warn">
                   <span>
-                    La reservación es una demostración: no garantiza un lugar real y el pago
-                    permanece pendiente de verificación. No se realiza ningún cobro.
+                    El pago se realiza en el embarcadero: 30% de anticipo al confirmar y el resto
+                    antes de abordar. El sitio no solicita datos bancarios.
                   </span>
                 </div>
 
                 <div class="wizard-actions">
                   <button class="btn btn--ghost" type="button" id="step-4-back">Atrás</button>
-                  <button class="btn btn--primary btn--lg" type="button" id="confirm-button">Confirmar reservación (demostración)</button>
+                  <button class="btn btn--primary btn--lg" type="button" id="confirm-button">Confirmar reservación</button>
                 </div>
               </div>
             </div>
@@ -202,6 +192,7 @@
 
     <div id="site-footer"></div>
 
+    <script src="assets/js/app-boot.js" defer></script>
     <script type="module" src="assets/js/ui.js"></script>
     <script type="module" src="assets/js/pages/reservar.js"></script>
   </body>

@@ -1,0 +1,138 @@
+{
+  "title": "Elige el mundo visual",
+  "question": "El rediseño conserva todas las funciones y cambia solo el estilo. ¿Qué mundo visual construimos?",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Noche de leyendas en el canal",
+      "kicker": "EL SORTEO",
+      "lineage": "las noches de leyendas del canal de Xochimilco",
+      "thesis": "La página es el canal a oscuras: cada sección es una parada del recorrido que se enciende al llegar.",
+      "palette": ["#140a12", "#1c0f1a", "#ffd98a", "#ffa41b", "#fff4e0"],
+      "materials": ["agua nocturna", "luz de veladora", "trazo continuo de canal"],
+      "viewport": "Hero nocturno: letrero enorme a la izquierda con la acción como placa de linterna, foto en arco a la derecha y la línea de agua encendida con las tres paradas abajo.",
+      "risk": "Tanta oscuridad exige disciplina de contraste; si la luz se dispara, lee como escena de miedo y no de paseo.",
+      "raised": [
+        { "from": "challenger-neon", "raise": "Una sola línea de agua continua estructura la página entera y enciende cada parada al avanzar el recorrido." },
+        { "from": "challenger-especimen", "raise": "La jerarquía vive en el contraste de escala: letrero de linterna enorme contra etiquetas de muelle pequeñas." }
+      ],
+      "html": ".impeccable/mocks/decision/assigned-noche.html"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "La trajinera chinampera",
+      "kicker": "LA ELECCIÓN DE IMPECCABLE",
+      "lineage": "la trajinera como objeto: casco pintado, arco de carga",
+      "thesis": "La trajinera ES la página: el casco pintado enmarca la navegación y el arco de carga sostiene la fotografía.",
+      "palette": ["#274046", "#e8452c", "#ffa41b", "#fff4e0", "#2ea8a0"],
+      "materials": ["casco pintado a mano", "cinta de papel picado", "tablones de embarcadero"],
+      "viewport": "Navegación sobre casco rojo, banda floral, foto grande dentro de un arco de carga y tablones de precio al costado.",
+      "risk": "También es adonde aterriza la mayoría de los diseños de esta categoría."
+    },
+    {
+      "id": "challenger-segmentos",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-seven-segment-alarm-clock",
+      "label": "Tablero de salidas",
+      "verdict": "competitive",
+      "lineage": "relojes de noche y tableros de estadio",
+      "thesis": "Las salidas se leen como tablero: dígitos de segmentos encendidos, casillas fijas, nada se desliza.",
+      "palette": ["#101012", "#17171b", "#ffb020", "#ff4d3d", "#e8e4da"],
+      "materials": ["dígitos de siete segmentos", "celdas fantasma", "panel mate"],
+      "viewport": "Tablero con la próxima salida en dígitos gigantes, filas de horarios con asientos libres y la foto como ficha técnica.",
+      "case": "Fusiona limpio: los horarios fijos (16:30–21:00) son el corazón del producto y el tablero los vuelve protagonistas; pierde por poco en identificación: el instrumento enfría lo cultural.",
+      "risk": "Lee como novedad retro cuando la grilla no es estricta.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-seven-segment-alarm-clock-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-seven-segment-alarm-clock.webp",
+      "html": ".impeccable/mocks/decision/challenger-segmentos.html"
+    },
+    {
+      "id": "challenger-sellos",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-well-traveled-passport",
+      "label": "El cuaderno de sellos",
+      "verdict": "competitive",
+      "lineage": "pasaporte bien viajado: sellos, guilloché, folios",
+      "thesis": "Reservar es estampar: cada folio, fecha y trajinera queda sellado en tu cuaderno de viaje.",
+      "palette": ["#5e1f2e", "#c8a44b", "#f4ecdd", "#2e6070", "#e8c9c4"],
+      "materials": ["papel de seguridad guilloché", "tinta de sello", "tapa borgoña"],
+      "viewport": "Tapa borgoña como navegación, página de seguridad con sello girado por cada reserva y la acción como sello de entrada.",
+      "case": "Claridad fuerte para folios, confirmación e historial; la metáfora de documento frena la venta en la portada.",
+      "risk": "El papel de seguridad puede leerse burocrático para un paseo familiar.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-well-traveled-passport-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-well-traveled-passport.webp",
+      "html": ".impeccable/mocks/decision/challenger-sellos.html"
+    },
+    {
+      "id": "challenger-lazos",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-gothic-lolita-mook",
+      "label": "Catálogo con lazos",
+      "verdict": "competitive",
+      "lineage": "revista de moda japonesa encimada con cintas",
+      "thesis": "El catálogo es una revista encimada: cada trajinera posa con su lazo escrito a mano.",
+      "palette": ["#f6efe2", "#1f1a1c", "#a3271f", "#c9962e", "#ffffff"],
+      "materials": ["encaje impreso", "cintas con nombres", "fotos encimadas"],
+      "viewport": "Fotos de trajineras encimadas con lazos rotulados (nombre y capacidad), titular editorial a la izquierda y acción en tinta roja abajo.",
+      "case": "Las fotos reales mandan y cada trajinera gana identidad propia; el código de revista de moda puede leerse ajeno a un paseo familiar.",
+      "risk": "La encimera exige orden estricto para no leerse desorden.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-gothic-lolita-mook-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/pop-culture-shelf-gothic-lolita-mook.webp",
+      "html": ".impeccable/mocks/decision/challenger-lazos.html"
+    },
+    {
+      "id": "challenger-neon",
+      "kind": "challenger",
+      "catalogId": "magnetism-electricity-plasma-hand-bent-neon-circuit",
+      "label": "Cartel de neón",
+      "verdict": "declined",
+      "lineage": "letreros de neón doblados a mano",
+      "thesis": "El nombre de cada trajinera es un trazo de vidrio encendido sobre la noche.",
+      "palette": ["#0d0b14", "#3d7bff", "#ff2e63", "#f5e9d0"],
+      "materials": ["tubo de vidrio", "descarga de gas", "electrodos cálidos"],
+      "viewport": "Palabras encendidas como circuito continuo sobre fondo de recinto oscuro.",
+      "case": "Descartado: promete cantina y noche urbana, no paseo cultural en familia; pierde en los dos ejes. Lo que la dirección asignada conservó: la línea continua que estructura la página.",
+      "risk": "El brillo eléctrico compite con la solemnidad del Día de Muertos."
+    },
+    {
+      "id": "challenger-especimen",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Especimen tipográfico",
+      "verdict": "declined",
+      "lineage": "cartelería de fundición tipográfica",
+      "thesis": "Una glifa gigante domina la pantalla y toda la página respira al ritmo del eje variable.",
+      "palette": ["#f8f6f0", "#111111", "#c22f1e"],
+      "materials": ["papel de espécimen", "tinta de imprenta"],
+      "viewport": "Letra monumental con ejes manipulables y grilla de glifos respirando.",
+      "case": "Descartado: el juguete tipográfico sepulta la reservación; pierde en los dos ejes. Lo que la dirección asignada conservó: la jerarquía por contraste de escala.",
+      "risk": "La demo tipográfica es el producto; el paseo queda de fondo."
+    }
+  ],
+  "steer": true,
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canonCard": {
+    "id": "canon",
+    "kind": "canon",
+    "label": "El clásico del turismo",
+    "lineage": "landing de turismo contemporáneo jugada limpia",
+    "thesis": "Portada oscura con foto grande, fila de tarjetas y botón de reserva: el estándar de la categoría, sin ironía ni disfraz.",
+    "palette": ["#1a0d20", "#ffa41b", "#fff4e0"],
+    "materials": ["tarjetas con sombra", "gradiente marigold"],
+    "viewport": "Navegación, titular con acción a la izquierda, foto a la derecha y fila de tres tarjetas abajo.",
+    "risk": "Ninguno técnico: es lo que ya tenés; renuncia a la firma propia.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "label": "titular + CTA", "x": 0, "y": 2, "w": 6, "h": 4 },
+        { "label": "foto", "x": 6, "y": 2, "w": 6, "h": 5, "accent": true },
+        { "label": "fila de 3 tarjetas", "x": 0, "y": 7, "w": 12, "h": 2 }
+      ]
+    }
+  },
+  "buildPath": { "value": "code" }
+}

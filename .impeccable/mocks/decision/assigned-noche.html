@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Noche de leyendas — boceto</title>
+<style>
+  :root { --night:#140a12; --night2:#1c0f1a; --lantern:#ffd98a; --marigold:#ffa41b; --bone:#fff4e0; }
+  * { margin:0; box-sizing:border-box; }
+  body { width:1440px; height:900px; overflow:hidden; background:
+    radial-gradient(1200px 600px at 70% 10%, #241320 0%, var(--night) 60%), var(--night);
+    color:var(--bone); font-family:Georgia, serif; position:relative; }
+  .nav { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between;
+    align-items:center; padding:26px 56px; z-index:3; }
+  .brand { display:flex; gap:14px; align-items:center; }
+  .skull { width:44px; height:44px; border-radius:50%; background:var(--marigold);
+    display:grid; place-items:center; color:#1a0d20; font-size:24px; font-weight:bold; }
+  .navlinks a { color:#e8d9c2; text-decoration:none; font-size:22px; margin-left:30px; }
+  .hero { position:absolute; inset:90px 0 0 0; padding:0 56px; display:flex; gap:48px; }
+  .copy { width:640px; padding-top:70px; }
+  .kicker { font-family:monospace; font-size:22px; letter-spacing:3px; color:var(--lantern); }
+  h1 { font-size:84px; line-height:1.02; margin:18px 0 26px; color:var(--bone);
+    text-shadow:0 0 40px rgba(255,164,27,.25); }
+  h1 em { color:var(--marigold); font-style:italic; }
+  .sub { font-size:26px; line-height:1.5; color:#d9c8b8; max-width:560px; }
+  .plaque { margin-top:40px; display:inline-block; background:var(--marigold); color:#1a0d20;
+    padding:20px 34px; border-radius:14px; font-size:28px; font-weight:bold;
+    box-shadow:0 0 60px rgba(255,164,27,.45), 0 10px 30px rgba(0,0,0,.5); }
+  .plaque span { display:block; font-size:22px; font-weight:normal; opacity:.85; }
+  .photo { position:absolute; right:56px; top:120px; width:600px; height:640px; border-radius:200px 200px 24px 24px;
+    object-fit:cover; filter:brightness(.8) saturate(1.1); box-shadow:0 30px 80px rgba(0,0,0,.6);
+    border:1px solid rgba(255,217,138,.25); }
+  .lantern { position:absolute; width:14px; height:14px; border-radius:50%; background:var(--lantern);
+    box-shadow:0 0 30px 12px rgba(255,217,138,.35); }
+  .path { position:absolute; bottom:0; left:0; right:0; height:120px; background:linear-gradient(180deg, transparent, rgba(255,164,27,.08)); }
+  .waterline { position:absolute; bottom:64px; left:56px; right:56px; height:2px;
+    background:linear-gradient(90deg, var(--marigold), var(--lantern), transparent); box-shadow:0 0 14px rgba(255,164,27,.6); }
+  .stops { position:absolute; bottom:34px; left:56px; right:56px; display:flex; gap:70px; font-family:monospace;
+    font-size:22px; color:#c9b7a6; }
+  .stops b { color:var(--lantern); margin-right:10px; }
+</style></head>
+<body>
+  <div class="nav">
+    <div class="brand"><div class="skull">☠</div><div style="font-size:24px;line-height:1.1">Trajineras<br><b style="color:var(--marigold)">Día de Muertos</b></div></div>
+    <nav class="navlinks"><a>Rutas</a><a>Trajineras</a><a>Tradiciones</a><a>Reservar</a></nav>
+  </div>
+  <div class="hero">
+    <div class="copy">
+      <div class="kicker">XOCHIMILCO · MIÉRCOLES A DOMINGO</div>
+      <h1>El canal te cuenta<br>sus <em>leyendas</em></h1>
+      <p class="sub">Un trajinera temática, un guía que narra las historias reales del canal y tres paradas donde la noche hace el resto.</p>
+      <div class="plaque">Reservar tu trajinera<span>desde $700 por trajinera · capacidades de 10 a 26</span></div>
+    </div>
+  </div>
+  <img class="photo" src="../../../../assets/img/photos/trajineras-canal.webp" alt="">
+  <div class="lantern" style="top:180px; left:520px;"></div>
+  <div class="lantern" style="top:420px; left:760px;"></div>
+  <div class="path"></div>
+  <div class="waterline"></div>
+  <div class="stops">
+    <span><b>01</b>Altar flotante</span><span><b>02</b>Puente del susurro</span><span><b>03</b>Isla de las leyendas</span>
+  </div>
+</body>
+</html>

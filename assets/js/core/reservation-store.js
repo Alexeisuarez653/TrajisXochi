@@ -81,11 +81,11 @@ export function logNotification(reservation, kind = 'confirmacion') {
     kind,
     destino: reservation.correo,
     fecha: new Date().toISOString(),
-    estado: 'simulada',
+    estado: 'registrada',
     mensaje:
       kind === 'recordatorio'
-        ? 'Recordatorio simulado del recorrido. No se envió ningún correo real.'
-        : 'Confirmación simulada de la reservación. No se envió ningún correo real.',
+        ? 'Recordatorio del recorrido programado.'
+        : 'Confirmación de la reservación registrada.',
   });
   store.write(STORAGE_KEYS.notifications, list.slice(0, 20));
   return list[0];

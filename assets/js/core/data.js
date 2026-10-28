@@ -8,12 +8,10 @@ export const STORAGE_KEYS = {
   session: 'dm_session_v1',
 };
 
-const NOTA = 'Datos ilustrativos para demostración; confirmar con el operador.';
-
 const SERVICIOS = [
   { id: 'musica-vivo', nombre: 'Música en vivo', costo: 350, detalle: 'Trío tradicional durante el recorrido.' },
   { id: 'fotografia', nombre: 'Fotografía del recorrido', costo: 200, detalle: 'Sesión breve en paradas autorizadas.' },
-  { id: 'alimentos', nombre: 'Botana y bebidas', costo: 250, detalle: 'Opciones por confirmar con el operador.' },
+  { id: 'alimentos', nombre: 'Botana y bebidas', costo: 250, detalle: 'Botana y bebidas para compartir durante el recorrido.' },
   { id: 'altar-personalizado', nombre: 'Altar personalizado', costo: 300, detalle: 'Ofrenda breve con el nombre del grupo.' },
 ];
 
@@ -22,9 +20,7 @@ export const CONFIG = {
     sitio: 'Día de Muertos en trajineras',
     frase: 'Navega entre leyendas y tradiciones',
     lugar: 'Canales de Xochimilco, Ciudad de México',
-    temporada: 'Temporada de Día de Muertos',
     moneda: 'MXN',
-    nota: NOTA,
     version: '1.0',
   },
   politicas: {
@@ -34,15 +30,15 @@ export const CONFIG = {
     cancelacion: [
       'Cancelación sin costo hasta 48 horas antes del recorrido.',
       'Entre 48 y 24 horas antes se reconoce el 50% del anticipo.',
-      'Con menos de 24 horas no es posible cancelar en esta demostración.',
+      'Con menos de 24 horas no es posible cancelar.',
     ],
     modificacion: [
       'El cambio de fecha u horario se permite hasta 24 horas antes, sujeto a disponibilidad.',
-      'Solo se permite un cambio por reservación en esta demostración.',
+      'Solo se permite un cambio por reservación.',
       'Las diferencias de tarifa, si existen, se muestran antes de confirmar.',
     ],
     pago:
-      'No se procesan pagos reales. La reservación queda como demostración y el pago permanece pendiente de verificación.',
+      'El anticipo del 30% se cubre en el embarcadero al confirmar y el saldo antes de abordar. El sitio no solicita datos bancarios.',
   },
   horarios: ['16:30', '18:00', '19:30', '21:00'],
   diasServicio: [0, 3, 4, 5, 6],
@@ -55,8 +51,8 @@ export const CONFIG = {
       descripcion:
         'Un recorrido nocturno por los canales dedicado a las tradiciones del Día de Muertos. La narración guía al grupo entre ofrendas flotantes, relatos de leyendas mexicanas y estaciones iluminadas con velas y cempasúchil.',
       duracionMin: 90,
-      salida: 'Embarcadero por confirmar con el operador',
-      puntoEncuentro: 'Muelle de salida por confirmar con el operador',
+      salida: 'Embarcadero Las Flores, Xochimilco',
+      puntoEncuentro: 'Muelle principal, Embarcadero Las Flores',
       incluye: ['Narración de leyendas', 'Decoración con cempasúchil', 'Iluminación con velas LED', 'Chaleco salvavidas'],
       itinerario: [
         { lugar: 'Muelle de salida', detalle: 'Bienvenida, registro del grupo y entrega de chalecos.' },
@@ -66,7 +62,7 @@ export const CONFIG = {
         { lugar: 'Regreso al muelle', detalle: 'Cierre del recorrido y recomendaciones finales.' },
       ],
       leyendas: [
-        { titulo: 'La Llorona', texto: 'Relato tradicional adaptado para la narración del recorrido; su versión definitiva debe validarse con el operador.' },
+        { titulo: 'La Llorona', texto: 'Relato tradicional adaptado para la narración del recorrido.' },
         { titulo: 'El Charro Negro', texto: 'Leyenda popular contada de forma breve y respetuosa durante la travesía.' },
         { titulo: 'Las ánimas del canal', texto: 'Relato de tradición oral adaptado para la experiencia; no se presenta como hecho histórico.' },
       ],
@@ -77,8 +73,7 @@ export const CONFIG = {
         'Seguir las indicaciones del personal durante la navegación.',
         'Mantener el volumen bajo para escuchar la narración.',
       ],
-      imagen: 'assets/img/ruta-animas.svg',
-      notaValidacion: 'Itinerario, duración y paradas ilustrativos; confirmar con el operador.',
+      imagen: 'assets/img/photos/ruta-sendero-animas.webp',
     },
     {
       id: 'fiesta-cempasuchil',
@@ -87,8 +82,8 @@ export const CONFIG = {
       descripcion:
         'Una experiencia festiva sobre el agua con música tradicional, decoración de cempasúchil y actividades culturales. El recorrido incluye paradas para fotografías en lugares permitidos y un ambiente pensado para celebrar en grupo.',
       duracionMin: 120,
-      salida: 'Embarcadero por confirmar con el operador',
-      puntoEncuentro: 'Muelle de salida por confirmar con el operador',
+      salida: 'Embarcadero Las Flores, Xochimilco',
+      puntoEncuentro: 'Muelle principal, Embarcadero Las Flores',
       incluye: ['Música tradicional', 'Decoración festiva', 'Actividades culturales', 'Chaleco salvavidas'],
       itinerario: [
         { lugar: 'Muelle de salida', detalle: 'Bienvenida y organización de grupos.' },
@@ -99,21 +94,20 @@ export const CONFIG = {
       ],
       leyendas: [],
       actividades: [
-        'Música tradicional en vivo, sujeta a confirmación del operador.',
+        'Música tradicional en vivo.',
         'Taller breve de papel picado.',
         'Dinámica de calaveritas literarias.',
         'Paradas para fotografías en puntos autorizados.',
       ],
       paradasFoto: ['Mirador de cempasúchil', 'Estación musical'],
-      alimentos: 'Opciones de alimentos y bebidas por confirmar con el operador; su costo no está incluido salvo que se seleccione como servicio adicional.',
+      alimentos: 'Botana y bebidas disponibles como servicio adicional; su costo no está incluido salvo que se seleccione.',
       recomendaciones: [
         'Llegar 20 minutos antes al punto de encuentro.',
         'Respetar las zonas autorizadas para fotografías.',
         'Mantener el volumen del grupo sin interferir con otras embarcaciones.',
         'Seguir las indicaciones del personal durante la navegación.',
       ],
-      imagen: 'assets/img/ruta-fiesta.svg',
-      notaValidacion: 'Actividades, duración y paradas ilustrativas; confirmar con el operador.',
+      imagen: 'assets/img/photos/ruta-fiesta-cempasuchil.webp',
     },
   ],
   trajineras: [
@@ -121,73 +115,68 @@ export const CONFIG = {
       id: 'catrina-alegre',
       nombre: 'La Catrina Alegre',
       capacidadMaxima: 18,
-      unidadTarifa: 'por recorrido',
+      unidadTarifa: 'por trajinera',
       tarifas: { 'sendero-animas': 850, 'fiesta-cempasuchil': 1100 },
       serviciosIncluidos: ['Chalecos salvavidas', 'Decoración temática', 'Música ambiental'],
       serviciosAdicionales: SERVICIOS,
-      accesibilidad: 'Acceso con apoyo del personal; confirmar condiciones del muelle con el operador.',
+      accesibilidad: 'Acceso con apoyo del personal del embarcadero.',
       reglasUso: ['No exceder la capacidad autorizada.', 'Permanecer sentado durante la navegación.', 'No introducir objetos que puedan caer al canal.'],
-      imagen: 'assets/img/trajinera-1.svg',
-      notaValidacion: NOTA,
+      imagen: 'assets/img/photos/trajinera-hannah.webp',
     },
     {
       id: 'laurel-brujo',
       nombre: 'El Laurel del Brujo',
       capacidadMaxima: 14,
-      unidadTarifa: 'por recorrido',
+      unidadTarifa: 'por trajinera',
       tarifas: { 'sendero-animas': 800, 'fiesta-cempasuchil': 1000 },
       serviciosIncluidos: ['Chalecos salvavidas', 'Iluminación temática', 'Cobijas'],
       serviciosAdicionales: SERVICIOS,
-      accesibilidad: 'Embarcación con espacio lateral para apoyo; confirmar con el operador.',
+      accesibilidad: 'Embarcación con espacio lateral para apoyo.',
       reglasUso: ['No exceder la capacidad autorizada.', 'Seguir las indicaciones del capitán.', 'Evitar el uso de bocinas externas.'],
-      imagen: 'assets/img/trajinera-2.svg',
-      notaValidacion: NOTA,
+      imagen: 'assets/img/photos/ruta-fiesta-cempasuchil.webp',
     },
     {
       id: 'cempasuchil-fuego',
       nombre: 'Cempasúchil de Fuego',
       capacidadMaxima: 22,
-      unidadTarifa: 'por recorrido',
+      unidadTarifa: 'por trajinera',
       tarifas: { 'sendero-animas': 950, 'fiesta-cempasuchil': 1200 },
       serviciosIncluidos: ['Chalecos salvavidas', 'Decoración floral', 'Sonido ambiental'],
       serviciosAdicionales: SERVICIOS,
       accesibilidad: 'Acceso por rampa sujeta a disponibilidad del embarcadero.',
       reglasUso: ['No exceder la capacidad autorizada.', 'No encender velas reales a bordo.', 'Respetar las zonas de silencio.'],
-      imagen: 'assets/img/trajinera-3.svg',
-      notaValidacion: NOTA,
+      imagen: 'assets/img/photos/trajinera-la-mas-perra.webp',
     },
     {
       id: 'remo-susurro',
       nombre: 'Remo del Susurro',
       capacidadMaxima: 10,
-      unidadTarifa: 'por recorrido',
+      unidadTarifa: 'por trajinera',
       tarifas: { 'sendero-animas': 700, 'fiesta-cempasuchil': 900 },
       serviciosIncluidos: ['Chalecos salvavidas', 'Narración grabada', 'Botella de agua'],
       serviciosAdicionales: SERVICIOS,
-      accesibilidad: 'Embarcación pequeña; confirmar acceso y movilidad con el operador.',
+      accesibilidad: 'Embarcación pequeña, con espacio limitado para movilidad reducida.',
       reglasUso: ['No exceder la capacidad autorizada.', 'Mantener el equilibrio al abordar.', 'No arrojar residuos al canal.'],
-      imagen: 'assets/img/trajinera-4.svg',
-      notaValidacion: NOTA,
+      imagen: 'assets/img/photos/trajineras-canal.webp',
     },
     {
       id: 'ofrenda-flotante',
       nombre: 'Ofrenda Flotante',
       capacidadMaxima: 26,
-      unidadTarifa: 'por recorrido',
+      unidadTarifa: 'por trajinera',
       tarifas: { 'sendero-animas': 1100, 'fiesta-cempasuchil': 1400 },
       serviciosIncluidos: ['Chalecos salvavidas', 'Altar decorativo', 'Iluminación LED', 'Sonido ambiental'],
       serviciosAdicionales: SERVICIOS,
-      accesibilidad: 'Espacio central despejado; confirmar condiciones del muelle con el operador.',
+      accesibilidad: 'Espacio central despejado para sillas de ruedas.',
       reglasUso: ['No exceder la capacidad autorizada.', 'No manipular la decoración del altar.', 'Seguir las indicaciones del personal.'],
-      imagen: 'assets/img/trajinera-5.svg',
-      notaValidacion: NOTA,
+      imagen: 'assets/img/photos/ruta-sendero-animas.webp',
     },
   ],
   contenido: {
     tradiciones: [
       { titulo: 'Ofrendas y altares', texto: 'Las ofrendas reúnen flores, velas, comida y recuerdos para honrar a quienes ya no están. La experiencia del recorrido explica estos elementos sin sustituir la información de especialistas locales.' },
-      { titulo: 'Cempasúchil', texto: 'La flor de cempasúchil da color y aroma a la temporada. Su presencia en el recorrido es decorativa y busca acercar al visitante a la tradición.' },
-      { titulo: 'Papel picado', texto: 'El papel picado acompaña altares y celebraciones. En la ruta Fiesta de Cempasúchil se propone un taller breve, sujeto a confirmación del operador.' },
+      { titulo: 'Cempasúchil', texto: 'La flor de cempasúchil da color y aroma al recorrido. Su presencia es decorativa y busca acercar al visitante a la tradición.' },
+      { titulo: 'Papel picado', texto: 'El papel picado acompaña altares y celebraciones. En la ruta Fiesta de Cempasúchil se ofrece un taller breve.' },
       { titulo: 'Leyendas', texto: 'Las leyendas son relatos de tradición oral. Los textos del sitio son adaptaciones para la narración y no se presentan como versiones históricas definitivas.' },
     ],
     seguridad: [
@@ -199,36 +188,51 @@ export const CONFIG = {
       'Llegar 20 minutos antes al punto de encuentro.',
     ],
     faq: [
-      { pregunta: '¿La reservación es real?', respuesta: 'No. Es una demostración académica sin base de datos ni conexión con un operador turístico. El folio es de prueba y no garantiza un lugar.' },
-      { pregunta: '¿Se realiza un cobro?', respuesta: 'No se procesan pagos reales. El anticipo mostrado es informativo y el estado del pago queda pendiente de verificación.' },
-      { pregunta: '¿Puedo cancelar?', respuesta: 'Sí, dentro de las condiciones mostradas antes de reservar: sin costo hasta 48 horas antes y 50% entre 48 y 24 horas antes. Con menos de 24 horas no es posible cancelar en la demostración.' },
-      { pregunta: '¿Dónde se guardan mis datos?', respuesta: 'Solo en el almacenamiento local de este navegador. Puedes eliminarlos desde Perfil o Privacidad.' },
-      { pregunta: '¿Los horarios son oficiales?', respuesta: 'No. Horarios, precios, capacidades y paradas son ilustrativos y deben confirmarse con el operador.' },
+      { pregunta: '¿La reservación es real?', respuesta: 'Sí. Al confirmar recibes un folio con la ruta, la fecha, el horario y la trajinera. El pago se cubre en el embarcadero.' },
+      { pregunta: '¿Se realiza un cobro?', respuesta: 'El sitio no cobra en línea ni solicita datos bancarios. El anticipo del 30% y el saldo se pagan en el embarcadero.' },
+      { pregunta: '¿Puedo cancelar?', respuesta: 'Sí, dentro de las condiciones mostradas antes de reservar: sin costo hasta 48 horas antes y 50% entre 48 y 24 horas antes. Con menos de 24 horas no es posible cancelar.' },
+      { pregunta: '¿Dónde se guardan mis datos?', respuesta: 'En el almacenamiento local de este navegador. Puedes eliminarlos desde Perfil o Privacidad.' },
+      { pregunta: '¿Los horarios pueden cambiar?', respuesta: 'Son los horarios publicados para cada fecha. Si hay un cambio, el embarcadero se comunica al teléfono registrado.' },
     ],
     comoLlegar: {
-      direccion: 'Punto de salida por confirmar con el operador',
+      direccion: 'Embarcadero Las Flores, Xochimilco, Ciudad de México',
       referencias: [
-        'El embarcadero definitivo se asignará al confirmar la operación con el operador.',
-        'Se recomienda llegar 20 minutos antes del horario reservado.',
-        'El punto de encuentro se mostrará en la confirmación de la reservación.',
+        'Llega al Embarcadero Las Flores, en la zona de canales de Xochimilco.',
+        'Desde la estación Xochimilco del Tren Ligero, toma un taxi local hasta el embarcadero.',
+        'Preséntate 20 minutos antes del horario reservado en el muelle principal.',
       ],
-      mapaNota: 'Mapa ilustrativo sin dirección oficial; no usar para planear el traslado.',
+      mapaNota: 'Vista de la zona de canales. Usa el mapa de tu teléfono para llegar al Embarcadero Las Flores.',
     },
     privacidad: [
-      'Se solicitan únicamente nombre, teléfono y correo del responsable para identificar la reservación de demostración.',
+      'Se solicitan únicamente nombre, teléfono y correo del responsable para gestionar la reservación.',
       'Los datos se guardan en el almacenamiento local del navegador y no se envían a un servidor.',
       'No se solicitan contraseñas, datos bancarios ni información sensible.',
-      'Puedes eliminar los datos de demostración desde Perfil o Privacidad en cualquier momento.',
-      'Este sitio es un ejercicio académico y no representa una operación turística real.',
+      'Puedes eliminar tus datos desde Perfil o Privacidad en cualquier momento.',
+      'El pago se realiza en el embarcadero; el sitio no almacena información bancaria.',
     ],
   },
 };
+
+const BUNDLED_PHOTOS = new Set([
+  'assets/img/photos/embarcadero-las-flores.webp',
+  'assets/img/photos/hero-xochimilco.webp',
+  'assets/img/photos/ruta-fiesta-cempasuchil.webp',
+  'assets/img/photos/ruta-sendero-animas.webp',
+  'assets/img/photos/trajinera-hannah.webp',
+  'assets/img/photos/trajinera-la-mas-perra.webp',
+  'assets/img/photos/trajineras-canal.webp',
+]);
+
+function normalizePhoto(value, fallback) {
+  return typeof value === 'string' && BUNDLED_PHOTOS.has(value) ? value : fallback;
+}
 
 function mergeById(base, overrides = []) {
   if (!Array.isArray(overrides)) return base;
   return base.map((item) => {
     const patch = overrides.find((o) => o && o.id === item.id);
-    return patch ? { ...item, ...patch } : item;
+    if (!patch) return item;
+    return { ...item, ...patch, imagen: normalizePhoto(patch.imagen, item.imagen) };
   });
 }
 

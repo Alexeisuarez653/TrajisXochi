@@ -20,13 +20,11 @@
     <main id="main">
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow">Catálogo</p>
           <h1>Trajineras disponibles</h1>
           <p class="lead">
             Compara capacidad, precio y servicios. La disponibilidad se calcula con los horarios
             habilitados y las reservaciones guardadas en este navegador.
           </p>
-          <p><span class="demo-note">Capacidades, tarifas y servicios ilustrativos; confirmar con el operador.</span></p>
         </div>
       </section>
 
@@ -34,7 +32,6 @@
         <div class="container catalog-layout">
           <aside class="filters" aria-label="Filtros de disponibilidad">
             <form class="card" id="availability-form" novalidate>
-              <p class="eyebrow">Disponibilidad</p>
               <h2 class="card__title">Filtra tu búsqueda</h2>
               <div class="field">
                 <label for="filter-ruta">Ruta</label>
@@ -43,7 +40,7 @@
               <div class="field">
                 <label for="filter-fecha">Fecha de servicio</label>
                 <input class="input" type="date" id="filter-fecha" name="fecha">
-                <p class="hint" id="fecha-hint">Horarios ilustrativos: miércoles a domingo.</p>
+                <p class="hint" id="fecha-hint">Miércoles a domingo, dentro de los próximos 90 días.</p>
               </div>
               <div class="field">
                 <label for="filter-hora">Horario</label>
@@ -56,7 +53,7 @@
                 <p class="error" id="filter-pasajeros-error"></p>
               </div>
               <button class="btn btn--secondary btn--block" type="submit">Actualizar disponibilidad</button>
-              <p class="tiny muted">Sin base de datos: la disponibilidad solo considera este navegador.</p>
+              <p class="tiny muted">La disponibilidad considera las reservaciones guardadas en este navegador.</p>
             </form>
           </aside>
 
@@ -80,8 +77,8 @@
           <div class="notice notice--info">
             <span>
               Una trajinera no puede reservarse dos veces en la misma fecha y horario. Al cancelar una
-              reservación, su horario se libera dentro de este navegador. Las condiciones de cancelación
-              se muestran antes de confirmar.
+              reservación, el horario vuelve a estar disponible. Las condiciones de cancelación se
+              muestran antes de confirmar.
             </span>
           </div>
         </div>
@@ -90,6 +87,7 @@
 
     <div id="site-footer"></div>
 
+    <script src="assets/js/app-boot.js" defer></script>
     <script type="module" src="assets/js/ui.js"></script>
     <script type="module" src="assets/js/pages/trajineras.js"></script>
   </body>

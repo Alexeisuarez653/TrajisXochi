@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Perfil y configuración · Día de Muertos en trajineras</title>
-    <meta name="description" content="Guarda tus datos de contacto de demostración, revisa tus reservaciones y elimina la información almacenada en este navegador.">
+    <meta name="description" content="Guarda tus datos de contacto, revisa tus reservaciones y elimina la información almacenada en este navegador.">
     <meta name="theme-color" content="#0d0710">
     <link rel="icon" href="assets/img/logo-calavera.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/tokens.css">
@@ -20,13 +20,11 @@
     <main id="main">
       <section class="page-hero">
         <div class="container">
-          <p class="eyebrow">Tu cuenta de demostración</p>
           <h1>Perfil y configuración</h1>
           <p class="lead">
-            Guarda tus datos de contacto para agilizar la reservación de demostración y revisa qué
-            información permanece en este navegador.
+            Guarda tus datos de contacto para agilizar la reservación y revisa qué información
+            permanece en este navegador.
           </p>
-          <p><span class="demo-note">Datos ilustrativos para demostración; confirmar con el operador.</span></p>
         </div>
       </section>
 
@@ -35,11 +33,9 @@
           <div class="profile-layout">
             <form class="card" id="profile-form" novalidate aria-labelledby="profile-form-title">
               <div class="card__body">
-                <p class="eyebrow">Datos de contacto</p>
                 <h2 class="card__title" id="profile-form-title">Tu perfil</h2>
                 <p class="small muted">
-                  Esta información se usa solo para mostrar la reservación en este navegador. No se
-                  envía a ningún servidor.
+                  Esta información se usa solo para identificar tu reservación en este navegador.
                 </p>
 
                 <div class="form-grid">
@@ -52,14 +48,14 @@
                   <div class="field">
                     <label for="profile-telefono">Teléfono</label>
                     <input class="input" id="profile-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="profile-telefono-hint profile-telefono-error">
-                    <p class="hint" id="profile-telefono-hint">Incluye lada. Solo se usa para la reservación de demostración.</p>
+                    <p class="hint" id="profile-telefono-hint">Incluye lada. Solo se usa para tu reservación.</p>
                     <p class="error" id="profile-telefono-error"></p>
                   </div>
 
                   <div class="field">
                     <label for="profile-correo">Correo electrónico</label>
                     <input class="input" id="profile-correo" name="correo" type="email" inputmode="email" autocomplete="email" aria-describedby="profile-correo-hint profile-correo-error">
-                    <p class="hint" id="profile-correo-hint">No se envía ningún correo real desde este sitio.</p>
+                    <p class="hint" id="profile-correo-hint">Lo usamos para identificar tu reservación; no se comparte con terceros.</p>
                     <p class="error" id="profile-correo-error"></p>
                   </div>
 
@@ -67,18 +63,18 @@
                     <legend>Notificaciones</legend>
                     <label class="check" for="profile-notificaciones">
                       <input id="profile-notificaciones" name="notificaciones" type="checkbox" aria-describedby="profile-notificaciones-hint">
-                      <span>Recibir recordatorios simulados</span>
+                      <span>Recibir recordatorios</span>
                     </label>
-                    <p class="hint" id="profile-notificaciones-hint">Simulación: no se envía ningún correo, SMS ni mensaje real.</p>
+                    <p class="hint" id="profile-notificaciones-hint">Los recordatorios quedan registrados en este navegador.</p>
                   </fieldset>
 
                   <div class="field">
                     <label for="profile-idioma">Idioma de la interfaz</label>
                     <select class="select" id="profile-idioma" name="idioma" aria-describedby="profile-idioma-hint">
                       <option value="es" selected>Español</option>
-                      <option value="en" disabled>English (no disponible en esta demostración)</option>
+                      <option value="en" disabled>English (no disponible)</option>
                     </select>
-                    <p class="hint" id="profile-idioma-hint">El selector es opcional y no está implementado; esta demostración solo está disponible en español.</p>
+                    <p class="hint" id="profile-idioma-hint">Por ahora la interfaz está disponible en español.</p>
                   </div>
                 </div>
 
@@ -94,10 +90,9 @@
               </div>
             </form>
 
-            <aside class="stack" aria-label="Resumen de la sesión de demostración">
+            <aside class="stack" aria-label="Resumen de la sesión">
               <div class="card">
                 <div class="card__body">
-                  <p class="eyebrow">Sesión de demostración</p>
                   <h2 class="card__title">Resumen</h2>
                   <dl class="kv">
                     <dt>Reservaciones guardadas</dt>
@@ -106,9 +101,7 @@
                     <dd id="profile-last-folio">Sin reservaciones</dd>
                   </dl>
                   <p class="small muted">
-                    Reservaciones, perfil, borrador de reservación y notificaciones simuladas se
-                    guardan solo en el almacenamiento local de este navegador. No hay base de datos
-                    ni servidor.
+                    Las reservaciones, el perfil y el borrador se guardan solo en este navegador.
                   </p>
                   <p><span class="badge badge--info">Solo este navegador</span></p>
                   <div class="btn-row">
@@ -122,22 +115,20 @@
 
           <div class="card danger-zone">
             <div class="card__body">
-              <p class="eyebrow">Zona de riesgo</p>
-              <h2 class="card__title">Eliminar datos de demostración</h2>
+              <h2 class="card__title">Eliminar mis datos</h2>
               <p>Se eliminarán de este navegador:</p>
               <ul>
                 <li>Las reservaciones guardadas.</li>
                 <li>El perfil y sus preferencias.</li>
                 <li>El borrador de reservación en curso.</li>
-                <li>Las notificaciones simuladas.</li>
+                <li>Las notificaciones guardadas.</li>
               </ul>
               <p class="small">
-                La acción no se puede deshacer. Los datos no existen en otro lugar porque no hay
-                base de datos. El contenido ilustrativo editado desde el panel de administración no
-                se elimina con esta acción.
+                La acción no se puede deshacer. El contenido editado desde el panel de
+                administración no se elimina con esta acción.
               </p>
               <div class="btn-row">
-                <button class="btn btn--danger" type="button" id="profile-delete">Eliminar datos de demostración</button>
+                <button class="btn btn--danger" type="button" id="profile-delete">Eliminar mis datos</button>
                 <a class="btn btn--ghost" href="privacidad.html">Leer el aviso de privacidad</a>
               </div>
               <p class="small" id="profile-delete-status" role="status" aria-live="polite"></p>
@@ -149,6 +140,7 @@
 
     <div id="site-footer"></div>
 
+    <script src="assets/js/app-boot.js" defer></script>
     <script type="module" src="assets/js/ui.js"></script>
     <script type="module" src="assets/js/pages/perfil.js"></script>
   </body>

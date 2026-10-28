@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
-import { CONFIG, getTarifa, getRuta, getTrajinera } from '../assets/js/core/data.js';
+import { CONFIG, getTarifa, getRuta, getTrajinera, mergeConfig } from '../assets/js/core/data.js';
 import { calcQuote, formatMXN } from '../assets/js/core/pricing.js';
 import {
   isServiceDate,
@@ -16,6 +17,7 @@ import { canCancel, canModify, cancelReservation, activeReservations } from '../
 import { createStore } from '../assets/js/core/storage.js';
 
 const T0 = new Date('2026-10-27T12:00:00');
+const readRepoFile = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 function fakeStore() {
   const map = new Map();
@@ -41,9 +43,19 @@ test('data exposes the two thematic routes and their differentiating content', (
   assert.equal(fiesta.duracionMin, 120);
 });
 
-test('data marks every route and trajinera as illustrative', () => {
-  for (const ruta of CONFIG.rutas) assert.match(ruta.notaValidacion, /ilustrativ|confirmar/i);
-  for (const t of CONFIG.trajineras) assert.match(t.notaValidacion, /ilustrativ|confirmar/i);
+test('routes and trajineras use real photos and a concrete departure point', () => {
+  for (const ruta of CONFIG.rutas) {
+    assert.match(ruta.imagen, /^assets\/img\/photos\/.+\.webp$/);
+    assert.match(ruta.salida, /Embarcadero Las Flores/);
+  }
+  for (const t of CONFIG.trajineras) {
+    assert.match(t.imagen, /^assets\/img\/photos\/.+\.webp$/);
+  }
+});
+
+test('public content avoids demo and operator-confirmation language', () => {
+  const content = JSON.stringify(CONFIG.contenido).toLowerCase();
+  assert.doesNotMatch(content, /demostr|ilustrativ|confirmar con el operador/);
 });
 
 test('pricing uses the trajinera tariff for the selected route plus selected services', () => {
@@ -224,4 +236,51 @@ test('storage adapter round-trips JSON and tolerates corrupt data', () => {
   assert.deepEqual(store.read('x', { a: 1 }), { a: 2 });
   store.backend.setItem('bad', '{not json');
   assert.deepEqual(store.read('bad', { ok: true }), { ok: true });
+});
+
+test('stale stored photo paths fall back to the bundled photos', () => {
+  const merged = mergeConfig({
+    trajineras: [
+      { id: 'catrina-alegre', imagen: 'assets/img/photos/renamed-old-file.webp' },
+    ],
+    rutas: [
+      { id: 'sendero-animas', imagen: 'assets/img/trajinera-catrina.svg' },
+    ],
+  });
+  const catrina = merged.trajineras.find((t) => t.id === 'catrina-alegre');
+  const animas = merged.rutas.find((r) => r.id === 'sendero-animas');
+  assert.equal(catrina.imagen, 'assets/img/photos/trajinera-hannah.webp');
+  assert.equal(animas.imagen, 'assets/img/photos/ruta-sendero-animas.webp');
+});
+
+test('homepage states per-trajinera pricing, service days and real itinerary moments', () => {
+  const html = readRepoFile('index.html');
+  assert.match(html, /por trajinera/);
+  assert.match(html, /Miércoles a domingo/);
+  assert.doesNotMatch(html, /Temporada de Día de Muertos/);
+  assert.doesNotMatch(html, /El sistema impide/);
+  assert.doesNotMatch(html, /Narración adaptada/);
+  assert.match(html, /Altar flotante/);
+  assert.match(html, /Puente del susurro/);
+  assert.match(html, /Isla de las leyendas/);
+});
+
+test('mobile chrome exposes a persistent booking path', () => {
+  const ui = readRepoFile('assets/js/ui.js');
+  const responsive = readRepoFile('assets/css/responsive.css');
+  assert.match(ui, /nav__reserve/);
+  assert.match(ui, /data-mobile-booking-bar/);
+  assert.match(responsive, /\.mobile-booking-bar/);
+  assert.match(responsive, /body\.nav-open \.mobile-booking-bar/);
+});
+
+test('trajinera tariffs declare the per-boat unit', () => {
+  for (const trajinera of CONFIG.trajineras) {
+    assert.equal(trajinera.unidadTarifa, 'por trajinera');
+  }
+});
+
+test('hero badge keeps its small type scale under the hero paragraph rule', () => {
+  const css = readRepoFile('assets/css/pages.css');
+  assert.match(css, /\.hero \.home-hero__badge\s*\{[^}]*font-size:\s*0\.78rem/);
 });

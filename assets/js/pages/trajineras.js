@@ -79,7 +79,7 @@ function serviceCard(t, rutaId, fecha, hora, pax) {
   return `
     <article class="card trajinera-card" id="${t.id}">
       <div class="card__media">
-        <img src="${t.imagen}" alt="Ilustración de la trajinera ${escapeHTML(t.nombre)}" loading="lazy">
+        <img src="${t.imagen}" alt="Fotografía de la trajinera ${escapeHTML(t.nombre)}" loading="lazy">
         <span class="badge badge--solid trajinera-card__capacity">${t.capacidadMaxima} personas</span>
         <span class="trajinera-card__price price">${price} <small>por recorrido</small></span>
       </div>
@@ -116,7 +116,7 @@ function serviceCard(t, rutaId, fecha, hora, pax) {
           </div>
         </div>
         <div class="card__foot">
-          <span class="tiny muted">${escapeHTML(t.notaValidacion)}</span>
+          <span class="tiny muted">Salida: Embarcadero Las Flores</span>
           ${available
             ? `<a class="btn btn--primary btn--sm" href="${reserveHref}">Reservar</a>`
             : `<button class="btn btn--ghost btn--sm" type="button" disabled>No disponible</button>`}
@@ -177,7 +177,7 @@ function render() {
 
   if (!isServiceDate(fecha)) {
     countEl.textContent = 'La fecha seleccionada no tiene servicio.';
-    contextEl.textContent = 'Horarios ilustrativos: miércoles a domingo, dentro de los próximos 90 días.';
+    contextEl.textContent = 'Miércoles a domingo, dentro de los próximos 90 días.';
     grid.innerHTML = '';
     noticeHost.innerHTML = `
       <div class="notice notice--warn">

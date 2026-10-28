@@ -28,7 +28,7 @@ if (host) {
 
     ${section(
       'Finalidad',
-      '<p>Los datos de contacto se usan únicamente para identificar y mostrar la reservación de demostración en este navegador. No se usan para publicidad, perfilado ni para enviar comunicaciones reales.</p>',
+      '<p>Los datos de contacto se usan únicamente para identificar y mostrar tu reservación en este navegador. No se usan para publicidad ni perfilado.</p>',
     )}
 
     ${section(
@@ -42,8 +42,8 @@ if (host) {
     )}
 
     ${section(
-      'Reservaciones de demostración',
-      `${itemText(4)}<p>El folio de una reservación es de demostración: no garantiza un lugar real, no confirma disponibilidad y no constituye un comprobante de pago.</p>`,
+      'Reservaciones y pagos',
+      `${itemText(4)}<p>El folio reúne los datos del recorrido y no constituye un comprobante de pago.</p>`,
     )}
 
     ${section(
@@ -53,7 +53,7 @@ if (host) {
 
     ${section(
       'Contacto',
-      '<p>Contacto del operador: por confirmar con el operador. Esta demostración no ofrece atención por correo ni envía notificaciones reales.</p>',
+      '<p>Atención en el Embarcadero Las Flores, miércoles a domingo de 15:30 a 21:30. No compartas datos bancarios por teléfono ni por este sitio.</p>',
     )}`;
 }
 
@@ -69,7 +69,7 @@ if (updatedEl) {
 if (deleteButton) {
   deleteButton.addEventListener('click', () => {
     const confirmed = window.confirm(
-      '¿Eliminar las reservaciones, el perfil, el borrador y las notificaciones simuladas guardadas en este navegador? Esta acción no se puede deshacer.',
+      '¿Eliminar las reservaciones, el perfil, el borrador y las notificaciones guardadas en este navegador? Esta acción no se puede deshacer.',
     );
     if (!confirmed) return;
 

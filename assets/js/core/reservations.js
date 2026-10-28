@@ -47,7 +47,7 @@ export function canCancel(reservation, now = new Date(), politicas = CONFIG.poli
   return {
     allowed: false,
     reembolsoPct: 0,
-    mensaje: `No es posible cancelar con menos de ${modificacionHoras} horas de anticipación. Contacta al operador.`,
+    mensaje: `No es posible cancelar con menos de ${modificacionHoras} horas de anticipación. Contacta al embarcadero.`,
   };
 }
 
@@ -102,12 +102,12 @@ export function applyModification(list, folio, changes, now = new Date(), politi
 export function reservationStatusLabel(reservation) {
   if (!reservation) return 'Sin estado';
   if (reservation.estado === 'cancelada') return 'Cancelada';
-  if (reservation.estado === 'pendiente_pago') return 'Pendiente de pago (demostración)';
-  return 'Confirmada (demostración)';
+  if (reservation.estado === 'pendiente_pago') return 'Pendiente de verificación';
+  return 'Confirmada';
 }
 
 export function paymentStatusLabel(reservation) {
   if (!reservation) return 'No aplica';
   if (reservation.estadoPago === 'pendiente_verificacion') return 'Pendiente de verificación';
-  return 'No aplica (demostración)';
+  return 'No aplica';
 }

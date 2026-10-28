@@ -224,23 +224,6 @@ hr {
   border: 0;
 }
 
-.demo-note {
-  font-size: 0.78rem;
-  color: var(--cream-soft);
-  background: rgba(255, 164, 27, 0.1);
-  border: 1px solid rgba(255, 164, 27, 0.38);
-  border-radius: var(--radius-pill);
-  padding: 0.35rem 0.85rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.demo-note::before {
-  content: "✦";
-  color: var(--marigold);
-}
-
 .papel {
   height: 14px;
   background-color: var(--marigold);

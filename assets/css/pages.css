@@ -4,8 +4,23 @@
   padding-block: clamp(3.5rem, 9vw, 7rem);
 }
 
-.home-hero__badge {
+.hero .home-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin-bottom: 1.2rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255, 164, 27, 0.38);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 164, 27, 0.1);
+  color: var(--cream-soft);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.hero .home-hero__badge::before {
+  content: "✦";
+  color: var(--marigold);
 }
 
 .home-hero__title {
@@ -60,13 +75,6 @@
   font-size: clamp(1.2rem, 2.4vw, 1.65rem);
   line-height: 1.35;
   color: var(--cream);
-}
-
-.quote footer {
-  margin-top: 0.6rem;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  color: var(--muted);
 }
 
 .cta-panel {
@@ -317,6 +325,10 @@
 
 /* ---------- Reservation wizard ---------- */
 
+#wizard {
+  padding-top: clamp(1.4rem, 3vw, 2.4rem);
+}
+
 .wizard-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
@@ -333,6 +345,7 @@
 }
 
 .wizard-step h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
   margin-bottom: 0.4rem;
 }
 
@@ -348,15 +361,47 @@
 }
 
 .route-choice .option {
-  flex-direction: column;
-  gap: 0.5rem;
+  position: relative;
+  align-items: stretch;
+  gap: 0.7rem;
+  padding: 0.6rem;
 }
 
-.route-choice .option img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+.route-choice .option:has(input:checked) {
+  box-shadow: 0 0 0 1px var(--marigold);
+}
+
+.route-choice .option:has(input:checked)::after {
+  content: "✓";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--marigold);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.route-choice .option__thumb--route {
+  flex: 0 0 112px;
+  width: 112px;
+  height: 112px;
   object-fit: cover;
   border-radius: var(--radius-xs);
+}
+
+.route-choice .option__body {
+  align-content: center;
+  gap: 0.15rem;
+}
+
+.route-choice .option__title {
+  padding-right: 1.6rem;
 }
 
 .slot-grid {
@@ -399,13 +444,24 @@
 }
 
 .wizard-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
+  align-items: center;
   justify-content: space-between;
-  margin-top: 1.5rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding: 0.75rem 0.85rem calc(0.75rem + env(safe-area-inset-bottom));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 -12px 30px rgba(13, 7, 16, 0.55);
+}
+
+#step-4 .wizard-actions {
+  position: static;
 }
 
 .aside-summary {
@@ -652,6 +708,18 @@
   text-align: center;
 }
 
+.page-hero--compact {
+  padding-block: clamp(1.2rem, 3vw, 2rem);
+}
+
+.page-hero--slim {
+  padding-block: 1.1rem;
+}
+
+.page-hero--slim h1 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
 .page-hero--center p {
   margin-inline: auto;
 }
@@ -697,6 +765,7 @@
 
 .map-figure {
   position: relative;
+  margin: 0;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--line-strong);
@@ -704,6 +773,9 @@
 
 .map-figure img {
   width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
 }
 
 .map-pin {
@@ -774,7 +846,6 @@
 /* ---------- Print ---------- */
 
 @media print {
-  .demo-bar,
   .site-header,
   .site-footer,
   .ticket__actions,
@@ -802,4 +873,183 @@
   .ticket__grid div strong {
     color: #111;
   }
+}
+
+/* ---------- Noche de leyendas: portada ---------- */
+
+/* Retrato en arco: la trajinera de noche, enmarcada como pintura. */
+.home-hero__retrato {
+  display: none;
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .hero__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .home-hero__retrato {
+    display: block;
+    height: 430px;
+    border-radius: 215px 215px 22px 22px;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-2), var(--shadow-vela);
+  }
+
+  .home-hero__retrato img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Título de letrero: enorme, cálido, iluminado por la veladora. */
+.hero .home-hero__title span {
+  color: var(--vela);
+  text-shadow: 0 0 38px rgba(255, 164, 27, 0.35);
+}
+
+/* Paradas del recorrido sobre la línea de agua. */
+.paradas {
+  position: relative;
+  margin-top: clamp(2rem, 6vh, 3.5rem);
+}
+
+.paradas__linea {
+  opacity: 0.25;
+}
+
+.paradas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.parada {
+  position: relative;
+  padding-top: 1.75rem;
+}
+
+.parada::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--vela);
+  box-shadow: 0 0 18px 6px rgba(255, 164, 27, 0.5);
+}
+
+.parada p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paradas__grid .parada {
+    opacity: 0.35;
+    transform: translateY(6px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .paradas__grid .parada:nth-child(2) {
+    transition-delay: 0.14s;
+  }
+
+  .paradas__grid .parada:nth-child(3) {
+    transition-delay: 0.28s;
+  }
+
+  .paradas__linea {
+    transition: opacity 0.6s ease;
+  }
+
+  .paradas.is-lit .paradas__linea {
+    opacity: 1;
+  }
+
+  .paradas.is-lit .parada {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .paradas__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .paradas__linea {
+    display: none;
+  }
+}
+
+/* Placa de reserva tras las trajineras: la veladora enciende su borde. */
+.cta-panel .vela {
+  position: absolute;
+  top: 1.5rem;
+  right: 2.25rem;
+}
+
+.cta-panel__flowers {
+  opacity: 0.6;
+}
+
+@media (max-width: 720px) {
+  .cta-panel .vela {
+    right: 1.25rem;
+  }
+}
+
+/* La foto real es de día: la cerramos a noche para que gobierne la veladora. */
+.home-hero .hero__bg {
+  opacity: 0.5;
+  filter: brightness(0.5) saturate(0.7) contrast(1.06);
+}
+
+.home-hero::after {
+  background:
+    linear-gradient(180deg, rgba(20, 10, 18, 0.66) 0%, rgba(20, 10, 18, 0.88) 58%, var(--bg) 100%),
+    radial-gradient(900px 480px at 16% 10%, rgba(255, 217, 138, 0.09), transparent 65%);
+}
+
+.home-hero__title {
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  line-height: 1.04;
+}
+
+/* El arco es la ventana iluminada: baja el frío del cielo, sube el calor. */
+.home-hero__retrato img {
+  filter: sepia(0.16) saturate(0.88) brightness(0.92) contrast(1.04);
+}
+
+.home-hero__retrato::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(200deg, transparent 55%, rgba(20, 10, 18, 0.42) 100%),
+    radial-gradient(120% 90% at 50% 108%, rgba(255, 164, 27, 0.18), transparent 60%);
+  border-radius: inherit;
+}
+
+/* El span baja a su propia línea: letrero en 3 líneas balanceadas. */
+.hero .home-hero__title span {
+  display: block;
+}
+
+/* balance estruja la caja del letrero: aquí el quiebre lo manda el span. */
+.hero .home-hero__title {
+  text-wrap: initial;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  max-width: 18ch;
 }

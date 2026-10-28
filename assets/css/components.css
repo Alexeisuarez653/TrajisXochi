@@ -1,18 +1,132 @@
-/* ---------- Header ---------- */
+/* ---------- Noche de leyendas: primitivas de luz ---------- */
 
-.demo-bar {
-  background: linear-gradient(90deg, rgba(255, 164, 27, 0.16), rgba(214, 51, 132, 0.16));
-  border-bottom: 1px solid var(--line);
-  text-align: center;
-  padding: 0.45rem var(--gutter);
+/* Veladora: llama + cera, en CSS puro. Es la fuente de luz del sitio. */
+.vela {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 34px;
+}
+
+.vela::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 9px;
+  height: 15px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle at 50% 72%,
+    #fff9ea 0 16%,
+    var(--vela) 46%,
+    var(--marigold-soft) 68%,
+    transparent 100%
+  );
+  border-radius: 50% 50% 44% 44%;
+  box-shadow:
+    0 0 20px 7px rgba(255, 209, 102, 0.5),
+    0 0 54px 20px rgba(255, 164, 27, 0.16);
+}
+
+.vela::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 26px;
+  background: linear-gradient(180deg, #f2e2c6 0%, #d9c2a0 70%, #c8ae8b 100%);
+  border-radius: 4px 4px 3px 3px;
+}
+
+/* Escena iluminada: la superficie que la veladora toca recibe el charco de
+   luz. La posición de la llama se declara con --vela-x / --vela-y. */
+.escena-vela {
+  position: relative;
+}
+
+.escena-vela::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--vela-pool);
+  background-size: 640px 460px;
+  background-repeat: no-repeat;
+  background-position: calc(var(--vela-x, 50%) - 320px) calc(var(--vela-y, 0%) - 230px);
+}
+
+/* Línea de canal: el trazo continuo que enciende las paradas del recorrido. */
+.canal-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--marigold) 12%, var(--vela) 50%, transparent 92%);
+  box-shadow: 0 0 16px rgba(255, 164, 27, 0.6);
+  border-radius: 1px;
+}
+
+/* Parada del recorrido: numeral de letrero + etiqueta de muelle. */
+.parada {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.parada__num {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  line-height: 0.9;
+  color: var(--vela);
+  text-shadow: 0 0 34px rgba(255, 164, 27, 0.45);
+}
+
+.parada__label {
   font-size: 0.78rem;
-  letter-spacing: 0.02em;
-  color: var(--cream-soft);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.demo-bar strong {
-  color: var(--marigold);
+/* Papel picado: cinta festiva con borde recortado. */
+.papel-picado {
+  height: 20px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--marigold) 0 22px,
+    var(--magenta) 22px 44px,
+    var(--turquoise) 44px 66px,
+    var(--purple) 66px 88px
+  );
+  -webkit-mask: radial-gradient(7px at 50% 0, transparent 96%, #000) bottom / 24px 100% repeat-x;
+  mask: radial-gradient(7px at 50% 0, transparent 96%, #000) bottom / 24px 100% repeat-x;
+  opacity: 0.85;
 }
+
+/* Motivos bordados: calavera y cempasúchil como marca de agua decorativa. */
+.motivo-calavera,
+.motivo-cempasuchil {
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.motivo-calavera {
+  background-image: url("../img/logo-calavera.svg");
+}
+
+.motivo-cempasuchil {
+  background-image: url("../img/flores.svg");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vela::before {
+    animation: none;
+  }
+}
+
+/* ---------- Header ---------- */
 
 .site-header {
   position: sticky;
@@ -129,6 +243,14 @@
   align-items: center;
   gap: 0.6rem;
   flex-shrink: 0;
+}
+
+.nav a.nav__reserve {
+  display: none;
+}
+
+.mobile-booking-bar {
+  display: none;
 }
 
 .nav-toggle {
@@ -846,6 +968,42 @@ fieldset {
   color: var(--cream);
 }
 
+/* ---------- App boot banner (file:// fallback) ---------- */
+
+.app-boot-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 200;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  border-radius: var(--radius-md);
+  background: #2e1230;
+  color: var(--cream-soft);
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-2);
+}
+
+.app-boot-banner strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--cream);
+}
+
+.app-boot-banner p {
+  margin: 0 0 0.5rem;
+}
+
+.app-boot-banner code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  background: rgba(255, 244, 224, 0.08);
+  color: var(--marigold);
+}
+
 /* ---------- Toast ---------- */
 
 .toast-stack {
@@ -1094,7 +1252,7 @@ fieldset {
   align-items: flex-start;
 }
 
-.feature__icon {
+.feature__num {
   display: grid;
   place-items: center;
   width: 42px;
@@ -1102,10 +1260,14 @@ fieldset {
   border-radius: var(--radius-sm);
   background: rgba(255, 164, 27, 0.12);
   border: 1px solid rgba(255, 164, 27, 0.32);
+  color: var(--marigold);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
-.feature h4 {
+.feature h3 {
   margin: 0 0 0.2rem;
 }
 

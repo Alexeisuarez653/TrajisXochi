@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Tablero de salidas — boceto</title>
+<style>
+  :root { --ground:#101012; --panel:#17171b; --amber:#ffb020; --red:#ff4d3d; --ghost:rgba(255,176,32,.08); --bone:#e8e4da; }
+  * { margin:0; box-sizing:border-box; }
+  body { width:1440px; height:900px; overflow:hidden; background:var(--ground); color:var(--bone);
+    font-family:"Courier New", monospace; position:relative; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:24px 56px;
+    border-bottom:2px solid rgba(255,176,32,.15); }
+  .brand { font-size:24px; letter-spacing:2px; color:var(--amber); }
+  .links { display:flex; gap:30px; font-size:22px; }
+  .links a { color:#9b968c; text-decoration:none; }
+  .label { position:absolute; top:110px; left:56px; font-size:22px; letter-spacing:4px; color:#9b968c; }
+  .board { position:absolute; top:150px; left:56px; width:760px; background:var(--panel);
+    border:1px solid rgba(255,176,32,.2); border-radius:10px; padding:36px 40px; }
+  .bigseg { position:relative; font-size:150px; font-weight:bold; line-height:1; letter-spacing:6px; }
+  .bigseg .ghost { position:absolute; inset:0; color:var(--ghost); }
+  .bigseg .lit { position:absolute; inset:0; color:var(--amber);
+    text-shadow:0 0 30px rgba(255,176,32,.55); }
+  .rows { margin-top:34px; display:grid; grid-template-columns:190px 1fr 130px; row-gap:18px;
+    font-size:24px; align-items:center; }
+  .rowseg { position:relative; font-size:34px; font-weight:bold; letter-spacing:2px; }
+  .rowseg .ghost { position:absolute; inset:0; color:var(--ghost); }
+  .rowseg .lit { position:absolute; inset:0; color:var(--amber); text-shadow:0 0 14px rgba(255,176,32,.4); }
+  .route { color:var(--bone); }
+  .seats { color:var(--red); text-shadow:0 0 12px rgba(255,77,61,.35); text-align:right; }
+  .info { position:absolute; right:56px; top:150px; width:460px; }
+  .info img { width:100%; height:330px; object-fit:cover; border-radius:8px; filter:saturate(.9) brightness(.9);
+    border:1px solid rgba(255,176,32,.25); }
+  .info h1 { font-size:52px; line-height:1.1; margin-top:30px; color:var(--bone); }
+  .info h1 b { color:var(--amber); }
+  .info p { font-size:24px; color:#9b968c; margin-top:16px; line-height:1.45; }
+  .mode { position:absolute; right:56px; bottom:64px; width:460px; padding:22px 0; text-align:center;
+    background:var(--amber); color:#141414; font-size:28px; font-weight:bold; border-radius:8px;
+    box-shadow:0 0 40px rgba(255,176,32,.35), inset 0 -6px 0 rgba(0,0,0,.25); }
+  .blink { position:absolute; top:110px; right:56px; font-size:22px; letter-spacing:3px; color:var(--red);
+    animation:bl 1.2s steps(1) infinite; }
+  @keyframes bl { 50% { opacity:.2; } }
+</style></head>
+<body>
+  <div class="top"><div class="brand">☠ TRAJINERAS·DÍA DE MUERTOS</div>
+    <div class="links"><a>RUTAS</a><a>TRAJINERAS</a><a>TRADICIONES</a></div></div>
+  <div class="label">SALIDAS HOY · MIÉRCOLES A DOMINGO</div>
+  <div class="blink">● EN SERVICIO</div>
+  <div class="board">
+    <div class="bigseg"><div class="ghost">88:88</div><div class="lit">16:30</div></div>
+    <div class="rows">
+      <div class="rowseg"><div class="ghost">88:88</div><div class="lit">18:00</div></div><div class="route">Fiesta de Cempasúchil</div><div class="seats">3 libres</div>
+      <div class="rowseg"><div class="ghost">88:88</div><div class="lit">19:30</div></div><div class="route">Sendero de las Ánimas</div><div class="seats">5 libres</div>
+      <div class="rowseg"><div class="ghost">88:88</div><div class="lit">21:00</div></div><div class="route">Sendero de las Ánimas</div><div class="seats">2 libres</div>
+    </div>
+  </div>
+  <div class="info">
+    <img src="../../../../assets/img/photos/trajineras-canal.webp" alt="">
+    <h1>El canal de noche, <b>hora por hora</b></h1>
+    <p>Elige tu horario como se fija un reloj: casilla por casilla. Desde $700 por trajinera, pago en el embarcadero.</p>
+  </div>
+  <div class="mode">RESERVAR ESTA SALIDA</div>
+</body>
+</html>

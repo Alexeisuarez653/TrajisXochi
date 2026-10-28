@@ -5,8 +5,8 @@ const config = loadConfig();
 const comoLlegar = config.contenido?.comoLlegar || {};
 const rutas = Array.isArray(config.rutas) ? config.rutas : [];
 
-const FALLBACK_MAPA_NOTA = 'Mapa ilustrativo sin dirección oficial; no usar para planear el traslado.';
-const FALLBACK_CONTACTO = 'Por confirmar con el operador';
+const FALLBACK_MAPA_NOTA = 'Usa el mapa de tu teléfono para llegar al Embarcadero Las Flores.';
+const FALLBACK_CONTACTO = 'Atención en el Embarcadero Las Flores';
 
 function toList(value) {
   return Array.isArray(value)
@@ -49,19 +49,19 @@ function renderMapaNota() {
 function renderReferencias() {
   const host = document.getElementById('llegar-referencias');
   if (!host) return;
-  host.innerHTML = listMarkup(referencias, 'Las referencias de traslado están por confirmar con el operador.');
+  host.innerHTML = listMarkup(referencias, 'Llega al Embarcadero Las Flores y busca el muelle principal.');
 }
 
 function renderSalida() {
   const host = document.getElementById('llegar-salida');
   if (!host) return;
-  host.innerHTML = listMarkup(salidas, `${FALLBACK_CONTACTO}: el embarcadero aún no está asignado.`);
+  host.innerHTML = listMarkup(salidas, 'Embarcadero Las Flores, Xochimilco, Ciudad de México');
 }
 
 function renderEncuentro() {
   const host = document.getElementById('llegar-encuentro');
   if (!host) return;
-  host.innerHTML = listMarkup(encuentros, `${FALLBACK_CONTACTO}: el muelle se comunica al confirmar la reservación.`);
+  host.innerHTML = listMarkup(encuentros, 'Muelle principal, Embarcadero Las Flores');
 }
 
 function renderAnticipacion() {
@@ -69,14 +69,14 @@ function renderAnticipacion() {
   if (!host) return;
   host.innerHTML = llegadaRecomendada
     ? `<p>${escapeHTML(llegadaRecomendada)}</p>
-       <p class="small muted">La hora exacta del encuentro debe confirmarse con el operador.</p>`
-    : `<p class="small muted">La anticipación recomendada está por confirmar con el operador.</p>`;
+       <p class="small muted">Preséntate en el muelle principal con tu folio.</p>`
+    : `<p class="small muted">Llega 20 minutos antes del horario reservado.</p>`;
 }
 
 function renderRecomendaciones() {
   const host = document.getElementById('llegar-recomendaciones');
   if (!host) return;
-  host.innerHTML = listMarkup(recomendaciones, 'Las recomendaciones de llegada están por confirmar con el operador.');
+  host.innerHTML = listMarkup(recomendaciones, 'Lleva tu folio y llega con 20 minutos de anticipación.');
 }
 
 renderMapaNota();

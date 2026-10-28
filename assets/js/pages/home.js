@@ -12,7 +12,7 @@ function routeCard(ruta) {
   return `
     <article class="card card--interactive home-route">
       <a class="card__media" href="ruta.html?id=${encodeURIComponent(ruta.id)}" aria-label="Ver detalle de ${escapeHTML(ruta.nombre)}">
-        <img src="${ruta.imagen}" alt="Ilustración de la ruta ${escapeHTML(ruta.nombre)}" loading="lazy">
+        <img src="${ruta.imagen}" alt="Fotografía de la ruta ${escapeHTML(ruta.nombre)}" loading="lazy">
         <div class="home-route__overlay">
           <h3>${escapeHTML(ruta.nombre)}</h3>
           <p>${escapeHTML(ruta.concepto)}</p>
@@ -21,7 +21,7 @@ function routeCard(ruta) {
       <div class="card__body">
         <div class="card__meta">
           <span class="badge">${ruta.duracionMin} min</span>
-          <span class="badge badge--solid">Desde ${desde}</span>
+          <span class="badge badge--solid">Desde ${desde} por trajinera</span>
           <span class="badge">${ruta.itinerario.length} paradas</span>
         </div>
         <p class="muted small">${escapeHTML(ruta.descripcion)}</p>
@@ -29,7 +29,7 @@ function routeCard(ruta) {
           ${ruta.incluye.slice(0, 3).map((i) => `<span class="chip">${escapeHTML(i)}</span>`).join('')}
         </div>
         <div class="card__foot">
-          <span class="tiny muted">${escapeHTML(ruta.notaValidacion)}</span>
+          <span class="tiny muted">Salida: Embarcadero Las Flores</span>
           <a class="btn btn--primary btn--sm" href="reservar.html?ruta=${encodeURIComponent(ruta.id)}">Reservar esta ruta</a>
         </div>
       </div>
@@ -41,7 +41,7 @@ function trajineraCard(t) {
   return `
     <article class="card card--interactive trajinera-card" id="${t.id}">
       <div class="card__media">
-        <img src="${t.imagen}" alt="Ilustración de la trajinera ${escapeHTML(t.nombre)}" loading="lazy">
+        <img src="${t.imagen}" alt="Fotografía de la trajinera ${escapeHTML(t.nombre)}" loading="lazy">
         <span class="badge badge--solid trajinera-card__capacity">${t.capacidadMaxima} personas</span>
         <span class="trajinera-card__price price">${tarifa} <small>${escapeHTML(t.unidadTarifa)}</small></span>
       </div>
@@ -62,8 +62,37 @@ if (routesEl) routesEl.innerHTML = config.rutas.map(routeCard).join('');
 if (trajinerasEl) trajinerasEl.innerHTML = config.trajineras.slice(0, 3).map(trajineraCard).join('');
 
 if (statsEl) {
+  const precios = config.rutas.map((ruta) => precioDesde(config, ruta.id)).filter((precio) => precio > 0);
+  const duraciones = config.rutas.map((ruta) => ruta.duracionMin);
+  const capacidades = config.trajineras.map((trajinera) => trajinera.capacidadMaxima);
+  const minPrecio = precios.length ? Math.min(...precios) : 0;
+  const minDuracion = Math.min(...duraciones);
+  const maxDuracion = Math.max(...duraciones);
+  const minCapacidad = Math.min(...capacidades);
+  const maxCapacidad = Math.max(...capacidades);
+
   statsEl.innerHTML = `
-    <div class="stat"><strong>${config.rutas.length}</strong><span>rutas temáticas</span></div>
-    <div class="stat"><strong>${config.trajineras.length}</strong><span>trajineras ilustrativas</span></div>
-    <div class="stat"><strong>${config.horarios.length}</strong><span>horarios por fecha</span></div>`;
+    <div class="stat"><strong>Desde ${formatMXN(minPrecio)}</strong><span>por trajinera · capacidades de ${minCapacidad} a ${maxCapacidad}</span></div>
+    <div class="stat"><strong>${minDuracion}–${maxDuracion} min</strong><span>según ruta</span></div>
+    <div class="stat"><strong>Mié–dom</strong><span>Embarcadero Las Flores</span></div>`;
+}
+
+// Noche de leyendas: la línea de agua y sus paradas se encienden al entrar
+// en el encuadre. Solo presentación; no cambia ningún dato ni acción.
+const paradasEl = document.getElementById('paradas-recorrido');
+if (paradasEl && typeof IntersectionObserver !== 'undefined') {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          paradasEl.classList.add('is-lit');
+          io.disconnect();
+        }
+      }
+    },
+    { threshold: 0.3 },
+  );
+  io.observe(paradasEl);
+} else if (paradasEl) {
+  paradasEl.classList.add('is-lit');
 }

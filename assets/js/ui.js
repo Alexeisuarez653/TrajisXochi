@@ -1,3 +1,7 @@
+// Set by app-boot.js to false; a successful module load means the app runs
+// over HTTP(S) and the file:// fallback banner must never appear.
+window.__DM_APP_READY = true;
+
 const NAV_ITEMS = [
   { key: 'inicio', label: 'Inicio', href: 'index.html' },
   { key: 'rutas', label: 'Rutas', href: 'rutas.html' },
@@ -13,7 +17,15 @@ const MORE_ITEMS = [
   { key: 'admin', label: 'Administración', href: 'admin.html' },
 ];
 
-const DEMO_NOTE = 'Datos ilustrativos para demostración; confirmar con el operador.';
+const BOOKING_BAR_PAGES = new Set([
+  'index.html',
+  'rutas.html',
+  'ruta.html',
+  'trajineras.html',
+  'tradiciones.html',
+  'como-llegar.html',
+  'seguridad.html',
+]);
 
 function activeKey() {
   const file = window.location.pathname.split('/').pop() || 'index.html';
@@ -33,9 +45,6 @@ function headerMarkup() {
   const active = activeKey();
   const moreActive = MORE_ITEMS.some((i) => i.key === active);
   return `
-    <div class="demo-bar" role="note">
-      Sitio demostrativo · <strong>${DEMO_NOTE}</strong>
-    </div>
     <header class="site-header" id="siteHeader">
       <div class="container site-header__inner">
         <a class="brand" href="index.html" aria-label="Día de Muertos en trajineras, ir al inicio">
@@ -57,12 +66,21 @@ function headerMarkup() {
             </div>
           </details>
           <a href="mis-reservas.html"${active === 'mis-reservas' ? ' aria-current="page"' : ''}>Mis reservas</a>
+          <a class="nav__reserve" href="reservar.html"${active === 'reservar' ? ' aria-current="page"' : ''}>Reservar recorrido</a>
         </nav>
         <div class="header-actions">
           <a class="btn btn--primary btn--sm btn--reserve" href="reservar.html">Reservar</a>
         </div>
       </div>
     </header>`;
+}
+
+function mobileBookingBarMarkup() {
+  return `
+    <a class="mobile-booking-bar" href="reservar.html" data-mobile-booking-bar>
+      <span class="mobile-booking-bar__label">Reservar recorrido</span>
+      <span class="mobile-booking-bar__meta">Miércoles a domingo · Embarcadero Las Flores</span>
+    </a>`;
 }
 
 function footerMarkup() {
@@ -78,8 +96,7 @@ function footerMarkup() {
               <span class="brand__sub">Día de Muertos</span>
             </span>
           </a>
-          <p>Plataforma turística y cultural de demostración ambientada en los canales de Xochimilco. Sin base de datos ni reservas reales.</p>
-          <p><span class="demo-note">${DEMO_NOTE}</span></p>
+          <p>Trajineras tradicionales en los canales de Xochimilco. Recorridos temáticos de Día de Muertos con música, gastronomía y narración en vivo.</p>
         </div>
         <div class="footer-col">
           <h4>Explora</h4>
@@ -104,13 +121,13 @@ function footerMarkup() {
           <ul>
             <li><a href="privacidad.html">Aviso de privacidad</a></li>
             <li><a href="admin.html">Administración de contenido</a></li>
-            <li><a href="seguridad.html#contacto">Contacto del operador</a></li>
+            <li><a href="seguridad.html#contacto">Contacto y ubicación</a></li>
           </ul>
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>© ${year} Día de Muertos en trajineras · Ejercicio académico.</span>
-        <span>Sin base de datos · Datos guardados solo en este navegador · Reservas de demostración.</span>
+        <span>© ${year} Día de Muertos en trajineras</span>
+        <span>Embarcadero Las Flores, Xochimilco · Miércoles a domingo</span>
       </div>
     </footer>`;
 }
@@ -121,23 +138,32 @@ export function mountChrome() {
   if (header) header.innerHTML = headerMarkup();
   if (footer) footer.innerHTML = footerMarkup();
 
+  const pageFile = window.location.pathname.split('/').pop() || 'index.html';
+  if (BOOKING_BAR_PAGES.has(pageFile) && !document.querySelector('[data-mobile-booking-bar]')) {
+    document.body.insertAdjacentHTML('beforeend', mobileBookingBarMarkup());
+    document.body.classList.add('has-mobile-booking-bar');
+  }
+
   const toggle = document.querySelector('[data-nav-toggle]');
   const siteHeader = document.getElementById('siteHeader');
   if (toggle && siteHeader) {
     toggle.addEventListener('click', () => {
       const open = siteHeader.classList.toggle('is-open');
+      document.body.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
     });
     siteHeader.addEventListener('click', (event) => {
       if (event.target.closest('.nav a')) {
         siteHeader.classList.remove('is-open');
+        document.body.classList.remove('nav-open');
         toggle.setAttribute('aria-expanded', 'false');
       }
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && siteHeader.classList.contains('is-open')) {
         siteHeader.classList.remove('is-open');
+        document.body.classList.remove('nav-open');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.focus();
       }
@@ -229,7 +255,7 @@ export function hashString(value) {
   return hash >>> 0;
 }
 
-export function buildQrDemo(seed, size = 9) {
+export function buildQrCode(seed, size = 9) {
   const cells = size * size;
   let state = hashString(seed) || 12345;
   let html = '';
@@ -238,7 +264,7 @@ export function buildQrDemo(seed, size = 9) {
     const on = (state & 0x80000000) !== 0;
     html += `<i class="${on ? '' : 'is-off'}"></i>`;
   }
-  return `<div class="qr-demo" role="img" aria-label="Código visual de demostración para el folio ${escapeHTML(seed)}">${html}</div>`;
+  return `<div class="qr-demo" role="img" aria-label="Código de reservación para el folio ${escapeHTML(seed)}">${html}</div>`;
 }
 
 export function scrollToId(id) {

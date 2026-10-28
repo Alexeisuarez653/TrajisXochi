@@ -14,7 +14,7 @@ function renderTradiciones() {
   if (!host) return;
 
   if (!tradiciones.length) {
-    host.innerHTML = `<div class="notice notice--info"><span>El contenido cultural está por confirmar con el operador.</span></div>`;
+    host.innerHTML = `<div class="notice notice--info"><span>El contenido cultural estará disponible próximamente.</span></div>`;
     return;
   }
 
@@ -43,7 +43,7 @@ function routeHighlights(ruta) {
       </ul>`;
   }
 
-  return `<p class="small muted">El contenido cultural de esta ruta está por confirmar con el operador.</p>`;
+  return `<p class="small muted">La narración de esta ruta se anuncia al abordar.</p>`;
 }
 
 function renderRutas() {
@@ -68,9 +68,7 @@ function renderRutas() {
 
   host.innerHTML = rutas
     .map((ruta) => {
-      const eyebrow = hasItems(ruta.leyendas) ? 'Leyendas y narración' : 'Música y actividades';
       return `<article class="card">
-        <p class="eyebrow">${escapeHTML(eyebrow)}</p>
         <h3>${escapeHTML(ruta.nombre)}</h3>
         <p class="muted">${escapeHTML(ruta.concepto || ruta.descripcion)}</p>
         ${routeHighlights(ruta)}

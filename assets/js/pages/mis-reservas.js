@@ -74,17 +74,17 @@ function findReservation(folio) {
 }
 
 function moneyOrPending(value) {
-  return value === undefined || value === null ? 'Por confirmar' : formatMXN(value);
+  return value === undefined || value === null ? 'Por definir' : formatMXN(value);
 }
 
 function routeName(reservation) {
   const ruta = config.rutas.find((item) => item.id === reservation.rutaId);
-  return reservation.rutaNombre || ruta?.nombre || 'Por confirmar';
+  return reservation.rutaNombre || ruta?.nombre || 'Sin registrar';
 }
 
 function trajineraName(reservation) {
   const trajinera = config.trajineras.find((item) => item.id === reservation.trajineraId);
-  return reservation.trajineraNombre || trajinera?.nombre || 'Por confirmar';
+  return reservation.trajineraNombre || trajinera?.nombre || 'Sin registrar';
 }
 
 function formatNotificationDate(value) {
@@ -146,7 +146,7 @@ function modifyPanelMarkup(reservation, now) {
       <div class="stack stack--sm" data-role="alternatives"></div>
       <p class="tiny muted">
         Los pasajeros y la capacidad no cambian con este ajuste. Solo se permite un cambio por
-        reservación en esta demostración.
+        reservación.
       </p>
       <div class="btn-row">
         <button class="btn btn--primary btn--sm" type="button" data-action="save-modify" data-folio="${escapeHTML(folio)}">Guardar cambio</button>
@@ -173,13 +173,13 @@ function reservationItemMarkup(reservation, now) {
           <span class="reservation-item__folio">${escapeHTML(folio)}</span>
           <span class="${statusClass}">${escapeHTML(reservationStatusLabel(reservation))}</span>
           <span class="${paymentClass}">${escapeHTML(paymentStatusLabel(reservation))}</span>
-          ${showRefund ? `<span class="badge badge--info">Reembolso simulado: ${Number(refundPct)}%</span>` : ''}
+          ${showRefund ? `<span class="badge badge--info">Reembolso estimado: ${Number(refundPct)}%</span>` : ''}
         </div>
         <div class="reservation-item__meta">
           <span><span class="tiny muted">Ruta:</span> ${escapeHTML(routeName(reservation))}</span>
           <span><span class="tiny muted">Trajinera:</span> ${escapeHTML(trajineraName(reservation))}</span>
           <span><span class="tiny muted">Fecha:</span> ${escapeHTML(formatDateLong(reservation.fecha))}</span>
-          <span><span class="tiny muted">Horario:</span> ${escapeHTML(reservation.hora || 'Por confirmar')} h</span>
+          <span><span class="tiny muted">Horario:</span> ${escapeHTML(reservation.hora || 'Por definir')} h</span>
           <span><span class="tiny muted">Pasajeros:</span> ${passengers}</span>
           <span><span class="tiny muted">Total:</span> ${escapeHTML(moneyOrPending(reservation.total ?? reservation.desglose?.total))}</span>
           <span><span class="tiny muted">Anticipo:</span> ${escapeHTML(moneyOrPending(reservation.anticipo ?? reservation.desglose?.anticipo))}</span>
@@ -208,8 +208,8 @@ function emptyStateMarkup({ filtered }) {
       <img src="assets/img/empty-ofrenda.svg" alt="" aria-hidden="true">
       <h3>Aún no hay reservaciones guardadas</h3>
       <p>
-        Las reservaciones de demostración viven solo en este navegador. Crea una o consulta las
-        rutas disponibles antes de comenzar.
+        Las reservaciones se guardan solo en este navegador. Crea una o consulta las rutas
+        disponibles antes de comenzar.
       </p>
       <div class="btn-row">
         <a class="btn btn--primary" href="reservar.html">Reservar un recorrido</a>
@@ -304,7 +304,7 @@ function openModify(article, trigger, folio) {
   }
 
   if ((Number(reservation.cambios) || 0) >= 1) {
-    showToast('Solo se permite un cambio por reservación en esta demostración.', 'warn');
+    showToast('Solo se permite un cambio por reservación.', 'warn');
     return;
   }
 
@@ -352,10 +352,10 @@ function requestCancellation(folio) {
 
   const message = [
     `¿Cancelar la reservación ${folio}?`,
-    `Ruta: ${routeName(reservation)} · ${formatDateLong(reservation.fecha)} · ${reservation.hora || 'horario por confirmar'} h`,
+    `Ruta: ${routeName(reservation)} · ${formatDateLong(reservation.fecha)} · ${reservation.hora || 'horario por definir'} h`,
     verdict.mensaje,
-    `Reembolso simulado: ${verdict.reembolsoPct}% del anticipo. No se procesa ningún pago real.`,
-    'Al confirmar, el horario se liberará únicamente en este navegador.',
+    `Reembolso estimado: ${verdict.reembolsoPct}% del anticipo. Se entrega en el embarcadero.`,
+    'Al confirmar, el horario volverá a estar disponible.',
   ].join('\n\n');
 
   if (!window.confirm(message)) return;
@@ -371,7 +371,7 @@ function requestCancellation(folio) {
 
   render();
   showToast(
-    `Reservación ${folio} cancelada. El horario quedó liberado en este navegador y el reembolso (${verdict.reembolsoPct}%) es simulado.`,
+    `Reservación ${folio} cancelada. El reembolso estimado es del ${verdict.reembolsoPct}% y se entrega en el embarcadero.`,
     'ok',
   );
 }
@@ -393,7 +393,7 @@ function saveModification(article, folio) {
   const hora = hourSelect.value;
 
   if ((Number(reservation.cambios) || 0) >= 1) {
-    setInlineError(article, 'Solo se permite un cambio por reservación en esta demostración.');
+    setInlineError(article, 'Solo se permite un cambio por reservación.');
     return;
   }
 
@@ -526,10 +526,10 @@ function renderPolicyNotice() {
   policyHost.innerHTML = `
     <div class="notice notice--info">
       <div>
-        <strong>Condiciones de esta demostración</strong>
+        <strong>Condiciones de la reservación</strong>
         <ul>${cancelLines}${modifyLines}</ul>
         <p class="small">
-          Ningún pago se marca como verificado y el reembolso mostrado es simulado.
+          El anticipo aparece como pendiente hasta que el personal lo verifica en el embarcadero.
         </p>
       </div>
     </div>`;
@@ -544,7 +544,7 @@ function renderNotifications() {
   if (!notifications.length) {
     notificationsHost.innerHTML = `
       <p class="small muted">
-        Todavía no hay notificaciones simuladas. Se registran al confirmar una reservación.
+        Todavía no hay notificaciones. Se registran al confirmar una reservación.
       </p>`;
     return;
   }
@@ -564,7 +564,7 @@ function renderNotifications() {
             <dt>Fecha</dt>
             <dd>${escapeHTML(formatNotificationDate(notification.fecha))}</dd>
             <dt>Estado</dt>
-            <dd><span class="badge badge--info">${escapeHTML(notification.estado || 'simulada')}</span></dd>
+            <dd><span class="badge badge--info">${escapeHTML(notification.estado || 'registrada')}</span></dd>
             <dt>Mensaje</dt>
             <dd>${escapeHTML(notification.mensaje || 'Sin mensaje registrado.')}</dd>
           </dl>

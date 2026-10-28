@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>El cuaderno de sellos — boceto</title>
+<style>
+  :root { --wine:#5e1f2e; --wine2:#4a1824; --gold:#c8a44b; --paper:#f4ecdd; --rose:#e8c9c4; --mint:#cfe0cf; --ink:#2a2226; }
+  * { margin:0; box-sizing:border-box; }
+  body { width:1440px; height:900px; overflow:hidden; background:var(--wine2); color:var(--ink);
+    font-family:Georgia, serif; position:relative; }
+  .guilloche { position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(32deg, rgba(94,31,46,.08) 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(-28deg, rgba(46,96,60,.07) 0 2px, transparent 2px 9px),
+      var(--paper); }
+  .cover { position:absolute; left:0; top:0; bottom:0; width:340px; background:var(--wine);
+    box-shadow:12px 0 40px rgba(0,0,0,.35); display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:24px; }
+  .crest { width:96px; height:96px; border:4px double var(--gold); border-radius:50%;
+    display:grid; place-items:center; color:var(--gold); font-size:40px; }
+  .cover .name { color:var(--gold); text-align:center; font-size:28px; letter-spacing:3px; line-height:1.4; }
+  .cover .sub { color:#d9b9a8; font-size:22px; text-align:center; }
+  .cover .links { display:flex; flex-direction:column; gap:14px; text-align:center; font-size:22px; }
+  .cover .links a { color:var(--rose); text-decoration:none; }
+  .page { position:absolute; left:340px; top:0; right:0; bottom:0; padding:70px 72px; }
+  .datarow { font-family:"Courier New", monospace; font-size:24px; letter-spacing:2px; color:#5a4a50;
+    border-bottom:2px solid rgba(42,34,38,.25); padding-bottom:10px; width:640px; }
+  .page h1 { font-size:64px; line-height:1.08; margin:36px 0 18px; color:var(--ink); width:660px; }
+  .page h1 i { color:var(--wine); }
+  .page .sub { font-size:25px; line-height:1.5; color:#5a4a50; width:620px; }
+  .stamps { position:absolute; right:80px; top:120px; width:480px; height:560px; }
+  .stamp { position:absolute; background:transparent; border:4px solid; border-radius:14px;
+    padding:20px 24px; text-align:center; font-weight:bold; }
+  .stamp small { display:block; font-size:22px; font-weight:normal; margin-top:6px; letter-spacing:1px; }
+  .s1 { border-color:var(--wine); color:var(--wine); transform:rotate(-7deg); right:30px; top:0; width:340px; }
+  .s2 { border-color:#2e6070; color:#2e6070; transform:rotate(5deg); right:150px; top:190px; width:300px; opacity:.85; }
+  .s3 { border-color:var(--gold); color:#8a6d2a; transform:rotate(-3deg); right:60px; top:370px; width:310px; }
+  .cta { position:absolute; right:80px; bottom:70px; width:340px; text-align:center; background:var(--wine);
+    color:var(--paper); padding:20px 0; font-size:26px; border-radius:6px;
+    box-shadow:0 16px 40px rgba(0,0,0,.3); }
+  .cta b { display:block; font-size:28px; }
+  .waveline { position:absolute; left:72px; bottom:70px; font-size:22px; color:#5a4a50; }
+</style></head>
+<body>
+  <div class="guilloche"></div>
+  <div class="cover">
+    <div class="crest">☠</div>
+    <div class="name">TRAJINERAS<br>DÍA DE MUERTOS</div>
+    <div class="sub">Xochimilco, CDMX</div>
+    <div class="links"><a>Rutas</a><a>Trajineras</a><a>Mis reservas</a></div>
+  </div>
+  <div class="page">
+    <div class="datarow">FOLIO DM-2026-0001 · EMBA. LAS FLORES · 28/10/2026 · 16:30 H</div>
+    <h1>Cada paseo queda <i>sellado</i> en tu cuaderno</h1>
+    <p class="sub">Reserva como se estampa un sello: fijas ruta, fecha y trajinera, y el registro queda tuyo. Desde $700 por trajinera, pago en el embarcadero.</p>
+  </div>
+  <div class="stamps">
+    <div class="stamp s1">SENDERO DE LAS ÁNIMAS<small>28 OCT · 16:30 · TRAJINERA HANNAH</small></div>
+    <div class="stamp s2">FIESTA DE CEMPASÚCHIL<small>31 OCT · 19:30 · SIN FECHA</small></div>
+    <div class="stamp s3">ENTRADA EMITIDA<small>MÉXICO · CANAL DE XOCHIMILCO</small></div>
+  </div>
+  <div class="cta"><b>Reservar y sellar</b>miércoles a domingo</div>
+  <div class="waveline">Navega entre leyendas y tradiciones</div>
+</body>
+</html>

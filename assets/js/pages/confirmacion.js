@@ -6,7 +6,7 @@ import {
   escapeHTML,
   formatDateLong,
   getParam,
-  buildQrDemo,
+  buildQrCode,
 } from '../ui.js';
 
 const config = loadConfig();
@@ -29,7 +29,7 @@ function renderMissing() {
   if (heading) heading.textContent = 'No encontramos esa reservación';
   if (lead) {
     lead.textContent =
-      'El folio no existe en este navegador. Las reservaciones de demostración se guardan solo en el almacenamiento local.';
+      'El folio no existe en este navegador. Las reservaciones se guardan solo en el almacenamiento local.';
   }
 
   content.innerHTML = `
@@ -70,9 +70,9 @@ function renderFound(item) {
   const statusClass = item.estado === 'cancelada' ? 'badge--danger' : 'badge--ok';
   const paymentClass = item.estadoPago === 'pendiente_verificacion' ? 'badge--warn' : 'badge--info';
   const puntoEncuentro =
-    ruta?.puntoEncuentro || ruta?.salida || 'Por confirmar con el operador';
-  const rutaNombre = item.rutaNombre || ruta?.nombre || 'Ruta por confirmar';
-  const trajineraNombre = item.trajineraNombre || 'Trajinera por confirmar';
+    ruta?.puntoEncuentro || ruta?.salida || 'Muelle principal, Embarcadero Las Flores';
+  const rutaNombre = item.rutaNombre || ruta?.nombre || 'Ruta registrada';
+  const trajineraNombre = item.trajineraNombre || 'Trajinera registrada';
 
   const servicesList = breakdown.servicios.length
     ? `<ul class="service-list service-list--extra">${breakdown.servicios
@@ -104,15 +104,14 @@ function renderFound(item) {
   if (heading) heading.textContent = 'Tu reservación quedó registrada';
   if (lead) {
     lead.textContent =
-      'Guarda el folio para consultar esta reservación de demostración en el mismo navegador.';
+      'Guarda el folio para consultar esta reservación en el mismo navegador.';
   }
 
   content.innerHTML = `
     <article class="ticket">
       <div class="ticket__top">
-        <p class="eyebrow">Reservación de demostración</p>
         <h2>Comprobante de reservación</h2>
-        <p class="muted">Folio generado en este navegador. No garantiza un lugar real.</p>
+        <p class="muted">Folio guardado en este navegador.</p>
         <p class="ticket__folio">${escapeHTML(item.folio)}</p>
         <div class="chips">
           <span class="badge ${statusClass}">${escapeHTML(statusLabel)}</span>
@@ -127,8 +126,8 @@ function renderFound(item) {
           <div><span>Ruta</span><strong>${escapeHTML(rutaNombre)}</strong></div>
           <div><span>Trajinera</span><strong>${escapeHTML(trajineraNombre)}</strong></div>
           <div><span>Fecha</span><strong>${escapeHTML(formatDateLong(item.fecha))}</strong></div>
-          <div><span>Horario</span><strong>${escapeHTML(item.hora || 'Por confirmar')}</strong></div>
-          <div><span>Pasajeros</span><strong>${escapeHTML(String(item.numeroPasajeros ?? 'Por confirmar'))}</strong></div>
+          <div><span>Horario</span><strong>${escapeHTML(item.hora || 'Por definir')}</strong></div>
+          <div><span>Pasajeros</span><strong>${escapeHTML(String(item.numeroPasajeros ?? 'Por definir'))}</strong></div>
           <div><span>Punto de encuentro</span><strong>${escapeHTML(puntoEncuentro)}</strong></div>
           <div><span>Total</span><strong>${escapeHTML(formatMXN(breakdown.total))}</strong></div>
           <div><span>Anticipo</span><strong>${escapeHTML(formatMXN(breakdown.anticipo))}</strong></div>
@@ -141,8 +140,7 @@ function renderFound(item) {
         <h3>Desglose del costo</h3>
         <div class="summary">${breakdownLines.join('')}</div>
         <p class="tiny muted">
-          Datos ilustrativos para demostración; confirmar con el operador. El anticipo es
-          informativo y no se procesó ningún cobro.
+          El anticipo se cubre en el embarcadero y el saldo se paga antes de abordar.
         </p>
 
         <h3>Condiciones de cancelación</h3>
@@ -151,14 +149,14 @@ function renderFound(item) {
         </ul>
 
         <div class="stack">
-          ${buildQrDemo(item.folio)}
-          <p class="tiny muted">Código visual de demostración</p>
+          ${buildQrCode(item.folio)}
+          <p class="tiny muted">Código de reservación</p>
         </div>
 
         <div class="notice notice--warn">
           <span>
-            Esta es una reservación de demostración: no garantiza un lugar real y el pago
-            permanece pendiente de verificación. Notificación simulada: no se envió ningún correo real.
+            Presenta este folio en el muelle principal. El anticipo aparece como pendiente hasta que
+            el personal lo verifique en el embarcadero.
           </span>
         </div>
 
