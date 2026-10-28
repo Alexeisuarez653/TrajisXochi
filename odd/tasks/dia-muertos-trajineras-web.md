@@ -1,7 +1,7 @@
 # Día de Muertos en trajineras — versión web
 
 Objetivo: plataforma turística y cultural demostrativa (Día de Muertos, Xochimilco) en HTML, CSS y JavaScript puros, multipágina, sin base de datos.
-Branch: `feature/dia-muertos-trajineras-web` · Estrategia de entrega: `single-pr` (sitio estático). Runner: `node --test` para lógica; verificación manual/navegador para UI.
+Branch: `feature/dia-muertos-trajineras-web` · Estrategia de entrega: `single-pr` (sitio estático). Runner: `node --test` (descubre `tests/*.test.mjs`) para lógica; verificación con Playwright para UI.
 
 ## Specs
 
@@ -36,20 +36,24 @@ Branch: `feature/dia-muertos-trajineras-web` · Estrategia de entrega: `single-p
 - [x] **T4** — Inicio (`index.html`). Ruta: inline.
 - [x] **T5** — Rutas y detalle dinámico (`rutas.html`). Ruta: inline.
 - [x] **T6** — Catálogo de trajineras (`trajineras.html`). Ruta: inline.
-- [ ] **T7** — Flujo de reservación multipaso (`reservar.html`, `pages/reservar.js`). Ruta: delegated.
-- [ ] **T8** — Confirmación con folio (`confirmacion.html`, `pages/confirmacion.js`). Ruta: delegated.
-- [ ] **T9** — Mis reservaciones, cancelación y modificación (`mis-reservas.html`, `pages/mis-reservas.js`). Ruta: delegated.
-- [ ] **T10** — Administración de contenido (`admin.html`, `pages/admin.js`). Ruta: delegated.
-- [ ] **T11** — Vistas informativas y perfil (`tradiciones.html`, `como-llegar.html`, `seguridad.html`, `privacidad.html`, `perfil.html`). Ruta: delegated.
-- [ ] **T12** — Verificación, README y cierre. Ruta: inline.
+- [x] **T7** — Flujo de reservación multipaso (`reservar.html`, `pages/reservar.js`). Ruta: delegated.
+- [x] **T8** — Confirmación con folio (`confirmacion.html`, `pages/confirmacion.js`). Ruta: delegated.
+- [x] **T9** — Mis reservaciones, cancelación y modificación (`mis-reservas.html`, `pages/mis-reservas.js`). Ruta: delegated.
+- [x] **T10** — Administración de contenido (`admin.html`, `pages/admin.js`). Ruta: delegated.
+- [x] **T11** — Vistas informativas y perfil (`tradiciones.html`, `como-llegar.html`, `seguridad.html`, `privacidad.html`, `perfil.html`). Ruta: delegated.
+- [x] **T12** — Verificación, README y cierre. Ruta: inline.
 
 ## Log
-
-- **L6** — T1–T6 implementados y verificados con `node --test tests/` (19/19) y Playwright (sin errores de consola, sin desbordes en 1440 px y 390 px). Commit `f24d50f`.
-- **L7** — Contrato técnico compartido creado en `docs/CONTRACT.md` para el trabajo en paralelo de las vistas restantes.
 
 - **L1** — "quiero que te guies con el anterior proyecto de trajineras de app de kotlin multiplatform, pero ahora sera en la web con estos requerimientos del archivo /Users/christianalexeimaravillasuarez/Downloads/Practica_Trajineras_Web.pdf"
 - **L2** — PDF extraído (4 páginas): flujo general, dos rutas, RF-01..RF-15, 7 reglas de negocio, no funcionales, evaluación centrada en diseño/creatividad, información de rutas, formulario de reservación y funcionamiento; sin base de datos.
 - **L3** — Contexto del proyecto previo recuperado de Engram y de `contexto_app_dia_muertos_trajineras.md`; se conserva la dirección visual "Ofrenda de itinerarios" y el contenido/configuración ilustrativa.
 - **L4** — El proyecto KMP completo en `Documents/trajinera` ya no contiene fuentes (solo `.idea`); se toma como referencia el contenido/decisiones documentadas, no código reutilizable.
 - **L5** — Decisiones: sitio multipágina estático (lo pide el PDF), ilustraciones SVG propias en lugar de fotografías no autorizadas, selector de idioma declarado opcional y fuera del alcance mínimo, panel de contenido basado en `localStorage`.
+- **L6** — T1–T6 implementados y verificados con `node --test` (19/19) y Playwright (sin errores de consola, sin desbordes en 1440 px y 390 px). Commit `f24d50f`.
+- **L7** — Contrato técnico compartido creado en `docs/CONTRACT.md` para el trabajo en paralelo de las vistas restantes. Commit `9a2929e`.
+- **L8** — T7–T11 completados por cuatro escritores en paralelo con superficies disjuntas (`reservar`/`confirmacion`, `mis-reservas`, `admin`/`perfil`/`privacidad`, vistas informativas). Sin archivos compartidos modificados; integración sin conflictos.
+- **L9** — Verificación de integración con Playwright: 13 vistas en 1440 px y 390 px sin errores de consola, imágenes rotas ni desbordes; flujo completo reserva → folio → cancelación (100% simulado) → segunda reserva → modificación persistida; perfil prellena la reserva; panel guarda tarifa y se refleja en la vista pública; restauración y borrado de datos correctos.
+- **L10** — Correcciones de integración: `getAlternativeSlots()` ya no ofrece horarios en fechas sin servicio (+ prueba RED→GREEN, 20/20); `trajineras.js` muestra el aviso de fecha sin servicio aunque no haya horario; miniaturas de trajinera con tamaño consistente; espaciado del comprobante; borrador de reserva se guarda al cambiar ruta/fecha/horario/trajinera/servicios; se eliminó una frase duplicada en privacidad. README agregado.
+- **L11** — Corrección de alcance en L6: el total de pruebas tras L10 es 20/20; la afirmación 19/19 corresponde al estado previo a la prueba de alternativas.
+- **L12** — Cierre en commits revisables: `3e8ec32` (alternativas), `9d92df2` (reserva y comprobante), `a76a6d2` (mis reservaciones), `2f3fcd3` (admin/perfil/privacidad), `2c2ff01` (vistas informativas) y el commit de documentación final. Verificación final: `node --test` 20/20 y Playwright sin fallos.
