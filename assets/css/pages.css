@@ -483,6 +483,10 @@
   color: var(--cream);
 }
 
+.ticket__body > h3 {
+  margin-top: 1.6rem;
+}
+
 .ticket__perforation {
   display: flex;
   justify-content: space-between;

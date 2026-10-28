@@ -680,6 +680,16 @@ fieldset {
   gap: 0.2rem;
 }
 
+.option__thumb {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 66px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  background: rgba(255, 244, 224, 0.04);
+}
+
 .option__title {
   font-weight: 600;
   color: var(--cream);
