@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #0d0710;
+  --bg-soft: #170d1d;
+  --surface: #221129;
+  --surface-2: #2d1735;
+  --surface-3: #3a1e44;
+  --cream: #fff4e0;
+  --cream-soft: #ecd8bc;
+  --muted: #c6adcf;
+  --ink: #1a0d20;
+
+  --marigold: #ffa41b;
+  --marigold-deep: #e8750a;
+  --marigold-soft: #ffc266;
+  --magenta: #d63384;
+  --purple: #7c3f9e;
+  --purple-deep: #4a2160;
+  --turquoise: #2ec4b6;
+  --turquoise-deep: #128c84;
+  --vela: #ffd98a;
+  --success: #7bd88f;
+  --error: #ff7b7b;
+  --warning: #ffd166;
+
+  --line: rgba(255, 244, 224, 0.14);
+  --line-strong: rgba(255, 244, 224, 0.28);
+  --glass: rgba(34, 17, 41, 0.72);
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --shadow-2: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 0 1px rgba(255, 164, 27, 0.28), 0 18px 50px rgba(255, 164, 27, 0.16);
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --container: 1180px;
+  --header-h: 74px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  --gradient-night:
+    radial-gradient(1200px 620px at 12% -10%, rgba(124, 63, 158, 0.35), transparent 60%),
+    radial-gradient(900px 520px at 92% 8%, rgba(255, 164, 27, 0.16), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(46, 196, 182, 0.12), transparent 65%);
+  --gradient-marigold: linear-gradient(135deg, var(--marigold) 0%, var(--marigold-deep) 100%);
+  --gradient-card: linear-gradient(160deg, rgba(58, 30, 68, 0.9) 0%, rgba(34, 17, 41, 0.94) 100%);
+}

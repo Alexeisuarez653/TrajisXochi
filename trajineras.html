@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo de trajineras · Día de Muertos en trajineras</title>
+    <meta name="description" content="Consulta capacidad, tarifas, servicios incluidos y adicionales, accesibilidad y disponibilidad de las trajineras.">
+    <meta name="theme-color" content="#0d0710">
+    <link rel="icon" href="assets/img/logo-calavera.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/tokens.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <div id="site-header"></div>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Catálogo</p>
+          <h1>Trajineras disponibles</h1>
+          <p class="lead">
+            Compara capacidad, precio y servicios. La disponibilidad se calcula con los horarios
+            habilitados y las reservaciones guardadas en este navegador.
+          </p>
+          <p><span class="demo-note">Capacidades, tarifas y servicios ilustrativos; confirmar con el operador.</span></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container catalog-layout">
+          <aside class="filters" aria-label="Filtros de disponibilidad">
+            <form class="card" id="availability-form" novalidate>
+              <p class="eyebrow">Disponibilidad</p>
+              <h2 class="card__title">Filtra tu búsqueda</h2>
+              <div class="field">
+                <label for="filter-ruta">Ruta</label>
+                <select class="select" id="filter-ruta" name="ruta"></select>
+              </div>
+              <div class="field">
+                <label for="filter-fecha">Fecha de servicio</label>
+                <input class="input" type="date" id="filter-fecha" name="fecha">
+                <p class="hint" id="fecha-hint">Horarios ilustrativos: miércoles a domingo.</p>
+              </div>
+              <div class="field">
+                <label for="filter-hora">Horario</label>
+                <select class="select" id="filter-hora" name="hora"></select>
+              </div>
+              <div class="field">
+                <label for="filter-pasajeros">Pasajeros</label>
+                <input class="input" type="number" id="filter-pasajeros" name="pasajeros" min="1" max="30" step="1" value="2" inputmode="numeric">
+                <p class="hint">Solo se muestran embarcaciones con capacidad suficiente.</p>
+                <p class="error" id="filter-pasajeros-error"></p>
+              </div>
+              <button class="btn btn--secondary btn--block" type="submit">Actualizar disponibilidad</button>
+              <p class="tiny muted">Sin base de datos: la disponibilidad solo considera este navegador.</p>
+            </form>
+          </aside>
+
+          <div>
+            <div class="result-bar">
+              <div>
+                <p class="result-count" id="result-count" aria-live="polite">Calculando disponibilidad…</p>
+                <p class="tiny muted" id="result-context"></p>
+              </div>
+              <a class="btn btn--primary btn--sm" href="reservar.html" id="reserve-link">Reservar</a>
+            </div>
+
+            <div id="catalog-notices"></div>
+            <div class="grid grid--auto grid--wide" id="catalog-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="notice notice--info">
+            <span>
+              Una trajinera no puede reservarse dos veces en la misma fecha y horario. Al cancelar una
+              reservación, su horario se libera dentro de este navegador. Las condiciones de cancelación
+              se muestran antes de confirmar.
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script type="module" src="assets/js/ui.js"></script>
+    <script type="module" src="assets/js/pages/trajineras.js"></script>
+  </body>
+</html>

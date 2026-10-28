@@ -1,0 +1,215 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import { CONFIG, getTarifa, getRuta, getTrajinera } from '../assets/js/core/data.js';
+import { calcQuote, formatMXN } from '../assets/js/core/pricing.js';
+import {
+  isServiceDate,
+  getSlots,
+  hasConflict,
+  availableTrajineras,
+  getAlternativeSlots,
+} from '../assets/js/core/availability.js';
+import { validateContact, validatePassengers, validateReservation } from '../assets/js/core/validation.js';
+import { createFolio } from '../assets/js/core/folio.js';
+import { canCancel, canModify, cancelReservation, activeReservations } from '../assets/js/core/reservations.js';
+import { createStore } from '../assets/js/core/storage.js';
+
+const T0 = new Date('2026-10-27T12:00:00');
+
+function fakeStore() {
+  const map = new Map();
+  return {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => map.set(k, String(v)),
+    removeItem: (k) => map.delete(k),
+  };
+}
+
+test('data exposes the two thematic routes and their differentiating content', () => {
+  assert.equal(CONFIG.rutas.length, 2);
+  const animas = getRuta('sendero-animas');
+  const fiesta = getRuta('fiesta-cempasuchil');
+  assert.equal(animas.nombre, 'Sendero de las Ánimas');
+  assert.equal(fiesta.nombre, 'Fiesta de Cempasúchil');
+  assert.ok(animas.itinerario.length >= 3);
+  assert.ok(fiesta.itinerario.length >= 3);
+  assert.ok(animas.leyendas.length >= 1);
+  assert.ok(fiesta.actividades.length >= 1);
+  assert.notDeepEqual(animas.itinerario, fiesta.itinerario);
+  assert.equal(animas.duracionMin, 90);
+  assert.equal(fiesta.duracionMin, 120);
+});
+
+test('data marks every route and trajinera as illustrative', () => {
+  for (const ruta of CONFIG.rutas) assert.match(ruta.notaValidacion, /ilustrativ|confirmar/i);
+  for (const t of CONFIG.trajineras) assert.match(t.notaValidacion, /ilustrativ|confirmar/i);
+});
+
+test('pricing uses the trajinera tariff for the selected route plus selected services', () => {
+  const trajinera = getTrajinera('catrina-alegre');
+  const quote = calcQuote({
+    trajinera,
+    rutaId: 'sendero-animas',
+    serviciosSeleccionados: ['musica-vivo', 'fotografia'],
+    config: CONFIG,
+  });
+  assert.equal(quote.tarifaBase, getTarifa(trajinera, 'sendero-animas'));
+  assert.equal(quote.servicios.length, 2);
+  assert.equal(quote.subtotal, quote.tarifaBase + quote.servicios.reduce((s, x) => s + x.costo, 0));
+  assert.equal(quote.total, quote.subtotal);
+  assert.equal(quote.moneda, 'MXN');
+  assert.ok(quote.anticipo > 0 && quote.anticipo < quote.total);
+});
+
+test('pricing ignores unknown services and never returns NaN', () => {
+  const trajinera = getTrajinera('catrina-alegre');
+  const quote = calcQuote({ trajinera, rutaId: 'fiesta-cempasuchil', serviciosSeleccionados: ['nope'], config: CONFIG });
+  assert.equal(quote.servicios.length, 0);
+  assert.equal(quote.total, getTarifa(trajinera, 'fiesta-cempasuchil'));
+  assert.ok(Number.isFinite(quote.total));
+});
+
+test('pricing formats MXN currency', () => {
+  const text = formatMXN(1200);
+  assert.match(text, /1,200/);
+  assert.match(text, /\$/);
+});
+
+test('service dates reject past dates, blocked dates and non-service weekdays', () => {
+  assert.equal(isServiceDate('2026-11-04', { today: T0 }), true, 'Wednesday is a service day');
+  assert.equal(isServiceDate('2026-11-02', { today: T0 }), false, 'blocked date');
+  assert.equal(isServiceDate('2026-10-26', { today: T0 }), false, 'past date');
+  assert.equal(isServiceDate('2026-11-03', { today: T0 }), false, 'Tuesday is not a service day');
+  assert.equal(isServiceDate('not-a-date', { today: T0 }), false);
+});
+
+test('slots only exist for serviceable dates', () => {
+  assert.deepEqual(getSlots('2026-11-02', { today: T0 }), []);
+  assert.ok(getSlots('2026-11-04', { today: T0 }).length > 0);
+});
+
+test('a trajinera conflict only counts active reservations in the same interval', () => {
+  const reservations = [
+    { folio: 'DM-2026-AAAA', trajineraId: 'catrina-alegre', fecha: '2026-11-04', hora: '18:30', estado: 'confirmada' },
+    { folio: 'DM-2026-BBBB', trajineraId: 'catrina-alegre', fecha: '2026-11-04', hora: '20:00', estado: 'cancelada' },
+  ];
+  assert.equal(hasConflict(reservations, { trajineraId: 'catrina-alegre', fecha: '2026-11-04', hora: '18:30' }), true);
+  assert.equal(hasConflict(reservations, { trajineraId: 'catrina-alegre', fecha: '2026-11-04', hora: '20:00' }), false);
+  assert.equal(hasConflict(reservations, { trajineraId: 'catrina-alegre', fecha: '2026-11-05', hora: '18:30' }), false);
+  assert.equal(hasConflict(reservations, { trajineraId: 'otra', fecha: '2026-11-04', hora: '18:30' }), false);
+});
+
+test('available trajineras filter by capacity and conflicts', () => {
+  const reservations = [
+    { folio: 'DM-2026-AAAA', trajineraId: 'catrina-alegre', fecha: '2026-11-04', hora: '18:30', estado: 'confirmada' },
+  ];
+  const big = availableTrajineras(CONFIG, reservations, { fecha: '2026-11-04', hora: '18:30', pasajeros: 10 });
+  assert.ok(big.every((t) => t.capacidadMaxima >= 10));
+  assert.ok(!big.some((t) => t.id === 'catrina-alegre'));
+  const huge = availableTrajineras(CONFIG, reservations, { fecha: '2026-11-04', hora: '18:30', pasajeros: 999 });
+  assert.equal(huge.length, 0);
+});
+
+test('alternatives are offered when the requested slot has no availability', () => {
+  const reservations = CONFIG.trajineras.map((t, i) => ({
+    folio: `DM-2026-00${i}0`,
+    trajineraId: t.id,
+    fecha: '2026-11-04',
+    hora: '18:30',
+    estado: 'confirmada',
+  }));
+  const alts = getAlternativeSlots(CONFIG, reservations, { fecha: '2026-11-04', hora: '18:30', pasajeros: 4 });
+  assert.ok(alts.length > 0);
+  assert.ok(alts.every((a) => !(a.fecha === '2026-11-04' && a.hora === '18:30')));
+});
+
+test('contact validation rejects empty fields and bad formats', () => {
+  assert.deepEqual(validateContact({ nombre: 'Ana María López', telefono: '5512345678', correo: 'ana@example.com' }), {});
+  assert.ok(validateContact({ nombre: '', telefono: '', correo: '' }).nombre);
+  assert.ok(validateContact({ nombre: 'A', telefono: '5512345678', correo: 'ana@example.com' }).nombre);
+  assert.ok(validateContact({ nombre: 'Ana López', telefono: '123', correo: 'ana@example.com' }).telefono);
+  assert.ok(validateContact({ nombre: 'Ana López', telefono: '5512345678', correo: 'ana.example.com' }).correo);
+});
+
+test('phone accepts spaces, dashes and country prefix', () => {
+  assert.deepEqual(
+    validateContact({ nombre: 'Ana López', telefono: '+52 55 1234 5678', correo: 'ana@example.com' }),
+    {},
+  );
+  assert.deepEqual(
+    validateContact({ nombre: 'Ana López', telefono: '55-1234-5678', correo: 'ana@example.com' }),
+    {},
+  );
+});
+
+test('passenger validation enforces integer and capacity limits', () => {
+  assert.equal(validatePassengers('4', 10), null);
+  assert.ok(validatePassengers('0', 10));
+  assert.ok(validatePassengers('2.5', 10));
+  assert.ok(validatePassengers('11', 10));
+  assert.ok(validatePassengers('abc', 10));
+});
+
+test('reservation validation aggregates selection and contact errors', () => {
+  const errors = validateReservation({
+    rutaId: '',
+    trajineraId: '',
+    fecha: '',
+    hora: '',
+    pasajeros: '0',
+    contacto: { nombre: '', telefono: '', correo: '' },
+    capacidad: 10,
+  });
+  for (const key of ['rutaId', 'trajineraId', 'fecha', 'hora', 'pasajeros', 'nombre', 'telefono', 'correo']) {
+    assert.ok(errors[key], `expected error for ${key}`);
+  }
+});
+
+test('folios are unique, formatted and avoid collisions with existing ones', () => {
+  const existing = ['DM-2026-ABCD'];
+  const folio = createFolio(existing, T0, () => 0.1234);
+  assert.match(folio, /^DM-\d{4}-[A-Z0-9]{4}$/);
+  assert.ok(!existing.includes(folio));
+  assert.equal(createFolio([], T0, () => 0.1234), createFolio([], T0, () => 0.1234));
+});
+
+test('cancellation policy: 100% at 48h, 50% at 24h, refused below 24h', () => {
+  const base = { fecha: '2026-11-04', hora: '18:30', estado: 'confirmada' };
+  const far = canCancel(base, new Date('2026-11-01T12:00:00'), CONFIG.politicas);
+  assert.equal(far.allowed, true);
+  assert.equal(far.reembolsoPct, 100);
+  const mid = canCancel(base, new Date('2026-11-03T12:00:00'), CONFIG.politicas);
+  assert.equal(mid.allowed, true);
+  assert.equal(mid.reembolsoPct, 50);
+  const near = canCancel(base, new Date('2026-11-04T10:00:00'), CONFIG.politicas);
+  assert.equal(near.allowed, false);
+  assert.match(near.mensaje, /24 horas/);
+});
+
+test('cancelled reservations stop blocking the slot', () => {
+  const reservations = [
+    { folio: 'DM-2026-AAAA', trajineraId: 'catrina-alegre', fecha: '2026-11-04', hora: '18:30', estado: 'confirmada' },
+  ];
+  const now = new Date('2026-11-01T12:00:00');
+  const updated = cancelReservation(reservations, 'DM-2026-AAAA', now, CONFIG.politicas);
+  assert.equal(updated[0].estado, 'cancelada');
+  assert.equal(updated[0].reembolsoPct, 100);
+  assert.equal(hasConflict(updated, { trajineraId: 'catrina-alegre', fecha: '2026-11-04', hora: '18:30' }), false);
+  assert.equal(activeReservations(updated).length, 0);
+});
+
+test('modification is refused inside the 24 hour window', () => {
+  const r = { fecha: '2026-11-04', hora: '18:30', estado: 'confirmada' };
+  assert.equal(canModify(r, new Date('2026-11-01T12:00:00'), CONFIG.politicas).allowed, true);
+  assert.equal(canModify(r, new Date('2026-11-04T10:00:00'), CONFIG.politicas).allowed, false);
+});
+
+test('storage adapter round-trips JSON and tolerates corrupt data', () => {
+  const store = createStore(fakeStore());
+  assert.deepEqual(store.read('x', { a: 1 }), { a: 1 });
+  store.write('x', { a: 2 });
+  assert.deepEqual(store.read('x', { a: 1 }), { a: 2 });
+  store.backend.setItem('bad', '{not json');
+  assert.deepEqual(store.read('bad', { ok: true }), { ok: true });
+});

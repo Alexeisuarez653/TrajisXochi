@@ -1,0 +1,11 @@
+{
+  "name": "trajineras-dia-de-muertos-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web demostrativo de reservación de trajineras para Día de Muertos en Xochimilco.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1"
+  }
+}
