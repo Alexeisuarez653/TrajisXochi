@@ -897,7 +897,7 @@
     border-radius: 215px 215px 22px 22px;
     overflow: hidden;
     border: 1px solid var(--line-strong);
-    box-shadow: var(--shadow-2), var(--shadow-vela);
+    box-shadow: var(--shadow-vela);
   }
 
   .home-hero__retrato img {
@@ -923,50 +923,7 @@
   opacity: 0.25;
 }
 
-.paradas__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 3vw, 2.5rem);
-}
-
-.parada {
-  position: relative;
-  padding-top: 1.75rem;
-}
-
-.parada::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  left: 0;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--vela);
-  box-shadow: 0 0 18px 6px rgba(255, 164, 27, 0.5);
-}
-
-.parada p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .paradas__grid .parada {
-    opacity: 0.35;
-    transform: translateY(6px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-  }
-
-  .paradas__grid .parada:nth-child(2) {
-    transition-delay: 0.14s;
-  }
-
-  .paradas__grid .parada:nth-child(3) {
-    transition-delay: 0.28s;
-  }
-
   .paradas__linea {
     transition: opacity 0.6s ease;
   }
@@ -975,22 +932,8 @@
     opacity: 1;
   }
 
-  .paradas.is-lit .parada {
-    opacity: 1;
-    transform: none;
-  }
 }
 
-@media (max-width: 720px) {
-  .paradas__grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .paradas__linea {
-    display: none;
-  }
-}
 
 /* Placa de reserva tras las trajineras: la veladora enciende su borde. */
 .cta-panel .vela {
@@ -1011,8 +954,7 @@
 
 /* La foto real es de día: la cerramos a noche para que gobierne la veladora. */
 .home-hero .hero__bg {
-  opacity: 0.5;
-  filter: brightness(0.5) saturate(0.7) contrast(1.06);
+  display: none;
 }
 
 .home-hero::after {
@@ -1052,4 +994,58 @@
   text-wrap: initial;
   font-size: clamp(2.4rem, 4vw, 3.8rem);
   max-width: 18ch;
+}
+
+
+/* A quiet sail silhouette and fine rain give the night canal depth. */
+.home-hero .home-hero__sail {
+  position: absolute;
+  pointer-events: none;
+}
+
+.home-hero .home-hero__sail {
+  z-index: 0;
+  top: 7%;
+  right: clamp(-9rem, 2vw, 2rem);
+  width: clamp(18rem, 42vw, 42rem);
+  height: auto;
+  color: rgba(255, 217, 138, 0.14);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 34px rgba(255, 217, 138, 0.22));
+}
+
+.home-page__rain {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%27140%27 viewBox=%270 0 120 140%27%3E%3Cpath d=%27M18 8l-8 21M76 56l-8 21M112 112l-8 21M44 103l-8 21%27 fill=%27none%27 stroke=%27%23fff4e0%27 stroke-opacity=%27.46%27 stroke-width=%271%27 stroke-linecap=%27round%27/%3E%3C/svg%3E");
+  background-size: 120px 140px;
+}
+
+.home-hero .hero__content,
+.home-hero .paradas {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-page__rain {
+    animation: home-rain-drift 3.4s linear infinite;
+  }
+}
+
+@keyframes home-rain-drift {
+  to {
+    background-position: 0 140px;
+  }
+}
+
+@media (max-width: 720px) {
+  .home-hero .home-hero__sail {
+    top: 17%;
+    right: -11rem;
+    width: 25rem;
+  }
 }

@@ -51,7 +51,7 @@ function trajineraCard(t) {
           ${t.serviciosIncluidos.slice(0, 3).map((s) => `<span class="chip">${escapeHTML(s)}</span>`).join('')}
         </div>
         <div class="card__foot">
-          <span class="tiny muted">Precio desde · según ruta</span>
+
           <a class="btn btn--ghost btn--sm" href="trajineras.html#${t.id}">Ver ficha</a>
         </div>
       </div>

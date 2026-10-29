@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="assets/css/responsive.css">
   </head>
   <body>
+    <div class="home-page__rain" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Saltar al contenido</a>
     <div id="site-header"></div>
 
@@ -22,9 +23,13 @@
            las trajineras van primero y la placa de reserva las sigue (S1, S4). -->
       <section class="hero home-hero">
         <img class="hero__bg" src="assets/img/photos/hero-xochimilco.webp" alt="" aria-hidden="true" fetchpriority="high">
+        <svg class="home-hero__sail" viewBox="0 0 520 620" aria-hidden="true" focusable="false">
+          <path d="M272 38C253 188 197 334 80 470C196 450 280 383 322 275C353 351 401 415 474 451C427 360 376 260 340 164C315 99 292 57 272 38Z" fill="currentColor"/>
+          <path d="M272 38L272 500M272 500C336 515 402 508 460 486" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        </svg>
         <div class="container hero__content">
           <div class="home-hero__letra">
-            <h1 class="home-hero__title">Navega entre <span>El lago</span></h1>
+            <h1 class="home-hero__title">Viaja al <span>lago</span></h1>
             <p class="lead">
               Recorridos nocturnos por los canales de Xochimilco: la trajinera encendida de
               velas, paradas con ofrenda y leyendas que se cuentan sobre el agua, y
@@ -41,25 +46,7 @@
           </figure>
         </div>
         <div class="container paradas" id="paradas-recorrido">
-          <h2 class="sr-only">Momentos del recorrido</h2>
           <div class="paradas__linea canal-line" aria-hidden="true"></div>
-          <div class="paradas__grid">
-            <div class="parada">
-              <span class="parada__num" aria-hidden="true">01</span>
-              <span class="parada__label">Altar flotante</span>
-              
-            </div>
-            <div class="parada">
-              <span class="parada__num" aria-hidden="true">02</span>
-              <span class="parada__label">Puente del susurro</span>
-             
-            </div>
-            <div class="parada">
-              <span class="parada__num" aria-hidden="true">03</span>
-              <span class="parada__label">Isla de las leyendas</span>
-              
-            </div>
-          </div>
         </div>
       </section>
 

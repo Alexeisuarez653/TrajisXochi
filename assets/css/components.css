@@ -66,27 +66,6 @@
   border-radius: 1px;
 }
 
-/* Parada del recorrido: numeral de letrero + etiqueta de muelle. */
-.parada {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.parada__num {
-  font-family: var(--font-display);
-  font-size: 3.4rem;
-  line-height: 0.9;
-  color: var(--vela);
-  text-shadow: 0 0 34px rgba(255, 164, 27, 0.45);
-}
-
-.parada__label {
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 /* Papel picado: cinta festiva con borde recortado. */
 .papel-picado {
   height: 20px;

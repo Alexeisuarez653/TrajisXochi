@@ -253,16 +253,24 @@ test('stale stored photo paths fall back to the bundled photos', () => {
   assert.equal(animas.imagen, 'assets/img/photos/ruta-sendero-animas.webp');
 });
 
-test('homepage states per-trajinera pricing, service days and real itinerary moments', () => {
+test('homepage keeps its line and replaces itinerary labels with subtle canal atmosphere', () => {
   const html = readRepoFile('index.html');
   assert.match(html, /por trajinera/);
-  assert.match(html, /Miércoles a domingo/);
+  assert.match(html, /Miércoles a domingo|Mié–dom/);
   assert.doesNotMatch(html, /Temporada de Día de Muertos/);
   assert.doesNotMatch(html, /El sistema impide/);
   assert.doesNotMatch(html, /Narración adaptada/);
-  assert.match(html, /Altar flotante/);
-  assert.match(html, /Puente del susurro/);
-  assert.match(html, /Isla de las leyendas/);
+  assert.match(html, /class="paradas__linea canal-line"/);
+  assert.doesNotMatch(html, /Altar flotante|Puente del susurro|Isla de las leyendas/);
+  assert.match(html, /class="home-hero__sail"/);
+  assert.match(html, /class="home-page__rain"/);
+  assert.equal(html.indexOf('class="home-page__rain"') < html.indexOf('<main id="main">'), true);
+  const css = readRepoFile('assets/css/pages.css');
+  assert.equal(css.match(/\.home-hero \.hero__bg\s*\{[^}]*\}/)?.[0].includes('display: none;'), true);
+  assert.match(css, /@media \(min-width: 900px\)[\s\S]*?\.home-hero__retrato \{[\s\S]*?box-shadow: var\(--shadow-vela\);/);
+  assert.equal(css.match(/\.home-page__rain\s*\{[^}]*\}/)?.[0].includes('position: fixed;'), true);
+  assert.match(css, /home-rain-drift/);
+  assert.match(css, /prefers-reduced-motion: no-preference/);
 });
 
 test('mobile chrome exposes a persistent booking path', () => {
